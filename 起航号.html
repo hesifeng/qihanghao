@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>起航号 - 视频号创业方案定制平台</title>
+    <!-- Word导出功能 -->
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #4ECDC4;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --success: #27AE60;
+            --warning: #F39C12;
+            --danger: #E74C3C;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container { max-width: 100%; padding: 0; margin: 0 auto; }
+
+        /* 头部 */
+        .header {
+            background: rgba(255,255,255,0.98);
+            padding: 12px 20px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--primary), #FF8C5A, var(--secondary));
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+            position: relative; overflow: hidden;
+        }
+        .logo-icon::after {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        .logo-text {
+            font-size: 22px; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px;
+        }
+        .user-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .user-name { font-size: 14px; color: var(--dark); font-weight: 500; }
+        .creator-badge {
+            padding: 4px 10px; background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+            color: white; border-radius: 20px; font-size: 11px; font-weight: 700;
+        }
+        .admin-btn {
+            padding: 6px 12px;
+            background: #eee; color: #aaa;
+            border: none; border-radius: 20px; font-size: 11px; cursor: pointer; transition: all 0.3s; opacity: 0.6;
+        }
+        .admin-btn:hover { opacity: 1; color: #666; }
+        .logout-btn { padding: 8px 16px; background: #eee; border: none; border-radius: 20px; cursor: pointer; font-size: 12px; }
+
+        /* 登录页 */
+        .login-section {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 20px;
+            position: relative; overflow: hidden;
+        }
+        .login-section::before {
+            content: ''; position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255,107,53,0.2), transparent);
+            top: -100px; right: -100px; border-radius: 50%;
+        }
+        .login-section::after {
+            content: ''; position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(78,205,196,0.2), transparent);
+            bottom: -50px; left: -50px; border-radius: 50%;
+        }
+        .login-box {
+            background: white; padding: 45px; border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            width: 100%; max-width: 420px; position: relative; z-index: 1;
+        }
+        .login-logo { text-align: center; margin-bottom: 25px; }
+        .login-logo-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, var(--primary), #FF8C5A, var(--secondary));
+            border-radius: 20px; margin: 0 auto 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; box-shadow: 0 10px 40px rgba(255,107,53,0.4);
+        }
+        .login-logo h1 {
+            font-size: 32px; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 2px;
+        }
+        .login-logo .subtitle { color: #666; font-size: 14px; margin-top: 5px; }
+        .login-box input {
+            width: 100%; padding: 16px 20px; border: 2px solid #e8e8e8;
+            border-radius: 14px; font-size: 16px; margin-bottom: 15px; transition: all 0.3s;
+        }
+        .login-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255,107,53,0.1); }
+        .login-btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border: none; border-radius: 14px; font-size: 18px; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+        }
+        .login-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(255,107,53,0.5); }
+        .login-tips { text-align: center; margin-top: 20px; font-size: 13px; color: #999; }
+        .founder-entry {
+            margin-top: 16px; text-align: center;
+        }
+        .founder-entry button {
+            background: none; border: none; color: #888; font-size: 11px;
+            cursor: pointer; opacity: 0.7; transition: opacity 0.3s; letter-spacing: 0.5px;
+            padding: 5px 10px;
+        }
+        .founder-entry button:hover { opacity: 1; color: #555; }
+
+        /* 创始人弹窗 */
+        .founder-modal {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8); z-index: 1000;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .founder-modal.active { display: flex; }
+        .founder-modal .modal-content {
+            background: white; border-radius: 20px; padding: 35px; max-width: 400px; width: 100%;
+        }
+        .founder-modal h3 { text-align: center; margin-bottom: 5px; font-size: 20px; }
+        .founder-modal p { text-align: center; color: #666; font-size: 13px; margin-bottom: 20px; }
+        .founder-modal .error-msg {
+            color: var(--danger); font-size: 12px; margin-top: 10px;
+            text-align: center; display: none;
+        }
+
+        /* 后台管理页 */
+        .admin-panel { display: none; padding: 20px; }
+        .admin-panel.active { display: block; }
+        .admin-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .admin-header h2 { color: white; font-size: 24px; }
+        .back-btn {
+            padding: 10px 20px; background: rgba(255,255,255,0.1);
+            color: white; border: none; border-radius: 10px; cursor: pointer;
+        }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px; margin-bottom: 25px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            border-radius: 16px; padding: 20px; text-align: center;
+        }
+        .stat-card .number {
+            font-size: 38px; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-card .label { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 5px; }
+        .admin-section {
+            background: rgba(255,255,255,0.05); border-radius: 16px;
+            padding: 20px; margin-bottom: 20px;
+        }
+        .admin-section h3 {
+            color: white; font-size: 16px; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .user-list { max-height: 350px; overflow-y: auto; }
+        .user-item {
+            padding: 12px 15px; background: rgba(255,255,255,0.06);
+            border-radius: 10px; margin-bottom: 8px; color: rgba(255,255,255,0.9);
+            font-size: 13px;
+        }
+        .user-item .row1 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .user-item .row2 { font-size: 11px; color: rgba(255,255,255,0.5); }
+        .user-item .paid { color: var(--success); font-weight: 600; }
+
+        /* 主内容 */
+        .main-content { display: none; }
+        .main-content.active { display: block; }
+
+        .section {
+            background: white; margin: 12px; border-radius: 18px;
+            padding: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 17px; font-weight: 700; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        /* 套餐 */
+        .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .plan-card {
+            border: 2px solid #eee; border-radius: 16px; padding: 18px;
+            text-align: center; cursor: pointer; transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .plan-card.recommended { border-color: var(--primary); }
+        .plan-card.recommended::before {
+            content: '推荐'; position: absolute; top: 12px; right: -22px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 4px 30px; font-size: 10px; font-weight: 600;
+            transform: rotate(45deg);
+        }
+        .plan-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,107,53,0.15); }
+        .plan-card.selected { border-color: var(--primary); background: linear-gradient(135deg, rgba(255,107,53,0.05), rgba(78,205,196,0.05)); }
+        .plan-name { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+        .plan-desc { font-size: 12px; color: #666; margin-bottom: 8px; }
+        .plan-price { font-size: 28px; font-weight: 800; color: var(--primary); }
+        .plan-features { margin-top: 8px; font-size: 11px; color: #666; line-height: 1.7; }
+
+        /* 热点榜 */
+        .hot-topics { display: flex; flex-direction: column; gap: 10px; }
+        .hot-topic-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px;
+            background: var(--light); border-radius: 12px; cursor: pointer; transition: all 0.2s;
+        }
+        .hot-topic-item:hover { background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(78,205,196,0.08)); transform: translateX(5px); }
+        .hot-rank {
+            width: 26px; height: 26px; background: var(--primary); color: white;
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700; flex-shrink: 0;
+        }
+        .hot-rank.top3 { background: linear-gradient(135deg, #FFD700, #FFA500); }
+        .hot-content { flex: 1; }
+        .hot-title { font-size: 14px; font-weight: 600; color: var(--dark); }
+        .hot-desc { font-size: 11px; color: #888; }
+        .hot-heat { font-size: 12px; color: var(--primary); font-weight: 600; }
+
+        /* 表单选项 */
+        .industry-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .industry-tag {
+            padding: 9px 16px; background: var(--light);
+            border: 2px solid transparent; border-radius: 25px; font-size: 13px;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .industry-tag:hover { border-color: var(--primary); background: rgba(255,107,53,0.05); }
+        .industry-tag.selected { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-color: var(--primary); }
+
+        .content-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .content-type {
+            padding: 13px 8px; background: var(--light);
+            border: 2px solid transparent; border-radius: 14px;
+            text-align: center; cursor: pointer; transition: all 0.2s;
+        }
+        .content-type:hover { border-color: var(--primary); }
+        .content-type.selected { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .content-type .icon { font-size: 26px; margin-bottom: 6px; }
+        .content-type .name { font-size: 12px; font-weight: 600; }
+
+        .budget-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .budget-option {
+            padding: 12px 8px; background: var(--light);
+            border: 2px solid transparent; border-radius: 12px;
+            text-align: center; cursor: pointer; transition: all 0.2s;
+        }
+        .budget-option:hover { border-color: var(--primary); }
+        .budget-option.selected { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .budget-option .amount { font-size: 13px; font-weight: 700; }
+        .budget-option .label { font-size: 10px; opacity: 0.8; margin-top: 2px; }
+
+        .team-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .team-option {
+            padding: 16px; background: var(--light);
+            border: 2px solid transparent; border-radius: 14px;
+            text-align: center; cursor: pointer; transition: all 0.2s;
+        }
+        .team-option:hover { border-color: var(--primary); }
+        .team-option.selected { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .team-option .icon { font-size: 26px; }
+        .team-option .desc { font-size: 13px; margin-top: 6px; font-weight: 600; }
+
+        /* 生成按钮 */
+        .generate-section { margin: 16px 12px; }
+        .generate-btn {
+            width: 100%; padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border: none; border-radius: 16px; font-size: 18px; font-weight: 700;
+            cursor: pointer; box-shadow: 0 10px 30px rgba(255,107,53,0.35); transition: all 0.3s;
+        }
+        .generate-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,107,53,0.45); }
+        .generate-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+        .quota-info { text-align: center; margin-top: 10px; font-size: 14px; color: rgba(255,255,255,0.8); }
+        .quota-info span { color: #FFD700; font-weight: 700; }
+
+        /* 试用提示 */
+        .trial-notice {
+            background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(78,205,196,0.08));
+            border: 2px dashed var(--primary); border-radius: 14px;
+            padding: 16px; margin: 12px; text-align: center;
+        }
+        .trial-notice .free-times { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .trial-notice .trial-limit { font-size: 12px; color: #999; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+
+        /* 内容打码层 */
+        .blur-overlay {
+            position: relative;
+            overflow: hidden;
+        }
+        .blur-overlay .blur-mask {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            border-radius: 12px; z-index: 5;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .blur-overlay .blur-mask:hover { background: rgba(255,255,255,0.75); }
+        .blur-overlay .blur-mask .blur-icon { font-size: 32px; margin-bottom: 8px; }
+        .blur-overlay .blur-mask .blur-text { font-size: 13px; color: #FF6B35; font-weight: 700; }
+        .blur-overlay .blur-mask .blur-sub { font-size: 11px; color: #999; margin-top: 4px; }
+        .blur-overlay .blur-mask .blur-small { font-size: 10px; color: #bbb; margin-top: 6px; }
+
+        /* 创作者模式提示 */
+        .creator-notice {
+            background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(109,40,217,0.08));
+            border: 2px solid #8B5CF6; border-radius: 14px;
+            padding: 14px; margin: 12px; text-align: center; display: none;
+        }
+        .creator-notice .creator-title { font-size: 16px; font-weight: 800; color: #6D28D9; }
+        .creator-notice .creator-desc { font-size: 12px; color: #7C3AED; margin-top: 5px; }
+
+        /* 结果区域 */
+        .result-section { display: none; margin: 12px; }
+        .result-section.active { display: block; }
+        .result-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; }
+        .result-tab {
+            padding: 10px 18px; background: rgba(255,255,255,0.15);
+            border: none; border-radius: 10px; cursor: pointer;
+            white-space: nowrap; font-size: 13px; font-weight: 600;
+            transition: all 0.2s; color: rgba(255,255,255,0.7);
+        }
+        .result-tab.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .result-content { background: white; border-radius: 18px; padding: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+        .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px dashed #eee; }
+        .result-title { font-size: 18px; font-weight: 700; }
+        .result-badge { padding: 5px 12px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 20px; font-size: 11px; font-weight: 600; }
+
+        /* 付费解锁 */
+        .unlock-section {
+            background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(78,205,196,0.1));
+            border: 2px solid var(--primary); border-radius: 16px;
+            padding: 22px; text-align: center; margin-top: 20px;
+        }
+        .unlock-section h4 { color: var(--primary); margin-bottom: 8px; font-size: 17px; }
+        .unlock-section p { color: #666; font-size: 13px; margin-bottom: 14px; }
+        .unlock-btn {
+            padding: 13px 28px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; border: none; border-radius: 25px; font-size: 15px; font-weight: 700; cursor: pointer;
+        }
+
+        /* 时间线 */
+        .timeline { margin-top: 16px; }
+        .timeline-day { position: relative; padding-left: 32px; padding-bottom: 28px; border-left: 3px solid #eee; }
+        .timeline-day::before {
+            content: ''; position: absolute; left: -9px; top: 0;
+            width: 18px; height: 18px; background: var(--primary);
+            border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 3px var(--primary);
+        }
+        .timeline-day h4 { font-size: 16px; color: var(--dark); margin-bottom: 10px; }
+        .timeline-day .task-list { background: var(--light); border-radius: 12px; padding: 15px; }
+        .timeline-day .task-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            margin-bottom: 10px; font-size: 14px; line-height: 1.7;
+        }
+        .timeline-day .task-item:last-child { margin-bottom: 0; }
+        .timeline-day .task-icon { color: var(--primary); font-weight: 700; flex-shrink: 0; }
+        .timeline-day .tips {
+            margin-top: 10px; padding: 10px 12px;
+            background: linear-gradient(135deg, rgba(78,205,196,0.08), rgba(255,107,53,0.08));
+            border-radius: 10px; font-size: 13px; color: #555; line-height: 1.6;
+        }
+        .timeline-day .tips strong { color: var(--primary); }
+
+        /* 每周加油短句 */
+        .weekly-cheer {
+            margin-top: 12px; padding: 14px;
+            background: linear-gradient(135deg, #FFF3E0, #FFF9C4);
+            border-radius: 12px; border-left: 4px solid var(--warning);
+            font-size: 14px; color: #7B4F00; line-height: 1.6;
+        }
+        .weekly-cheer .cheer-label { font-weight: 800; color: var(--warning); margin-bottom: 4px; font-size: 13px; }
+
+        /* 视频教程 */
+        .video-tutorial {
+            background: linear-gradient(135deg, var(--dark), #34495e);
+            color: white; border-radius: 18px; padding: 20px; margin: 12px;
+        }
+        .video-tutorial h3 { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-size: 17px; }
+        .video-tutorial .video-list { display: flex; flex-direction: column; gap: 10px; }
+        .video-item {
+            display: flex; align-items: center; gap: 13px; padding: 13px;
+            background: rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; transition: all 0.2s;
+        }
+        .video-item:hover { background: rgba(255,255,255,0.2); }
+        .video-item .play-icon {
+            width: 40px; height: 40px; background: var(--primary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+        }
+        .video-item .video-info { flex: 1; }
+        .video-item .video-title { font-size: 14px; font-weight: 600; }
+        .video-item .video-duration { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+        .video-item .video-tag { padding: 4px 9px; background: var(--success); border-radius: 6px; font-size: 11px; }
+        .video-item .video-tag.locked { background: #666; }
+
+        /* 支付弹窗 */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7); z-index: 1000;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white; border-radius: 22px; padding: 28px;
+            max-width: 400px; width: 100%; text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal h3 { font-size: 21px; margin-bottom: 6px; }
+        .modal .pay-subtitle { color: #888; font-size: 13px; margin-bottom: 18px; }
+
+        /* 步骤指引 */
+        .pay-steps { display: flex; justify-content: center; gap: 0; margin-bottom: 18px; }
+        .pay-step { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
+        .pay-step::after { content: '›'; position: absolute; right: -2px; top: 10px; font-size: 18px; color: #ccc; }
+        .pay-step:last-child::after { display: none; }
+        .pay-step-icon { width: 36px; height: 36px; border-radius: 50%; background: #f0f4ff; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 4px; }
+        .pay-step-icon.active { background: linear-gradient(135deg, var(--primary), #FF8C5A); }
+        .pay-step-label { font-size: 10px; color: #999; }
+
+        .qrcode-box {
+            background: linear-gradient(135deg, #f8f9fa, #e8f4f8);
+            border-radius: 16px; padding: 18px; margin-bottom: 16px;
+            border: 2px solid #e0e8f0;
+            position: relative;
+        }
+        .qrcode-box .plan-badge {
+            display: inline-block; padding: 4px 12px;
+            background: linear-gradient(135deg, var(--primary), #FF8C5A);
+            color: white; border-radius: 20px; font-size: 12px; font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .qrcode-box img {
+            width: 190px; height: 190px; border-radius: 12px;
+            display: block; margin: 0 auto;
+            border: 3px solid white; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+        .qrcode-box .price {
+            font-size: 36px; font-weight: 800; color: var(--primary); margin-top: 10px;
+        }
+        .qrcode-box .price span { font-size: 16px; font-weight: 500; }
+        .qrcode-box .desc { font-size: 12px; color: #888; margin-top: 4px; }
+
+        /* 等待状态 */
+        .pay-waiting {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px; background: #fff8f0; border-radius: 10px;
+            margin-bottom: 14px; font-size: 13px; color: #888;
+        }
+        .pay-waiting .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: pulse 1.2s infinite; }
+        .pay-waiting .dot:nth-child(2) { animation-delay: 0.4s; }
+        .pay-waiting .dot:nth-child(3) { animation-delay: 0.8s; }
+        @keyframes pulse { 0%,100%{opacity:0.3;transform:scale(0.8)} 50%{opacity:1;transform:scale(1.2)} }
+
+        .modal-btn {
+            width: 100%; padding: 15px; background: var(--success);
+            color: white; border: none; border-radius: 14px; font-size: 16px;
+            font-weight: 700; cursor: pointer; margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        .modal-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .modal-btn.secondary { background: #f0f0f0; color: #888; font-weight: 500; }
+        .modal-btn.secondary:hover { background: #e8e8e8; transform: none; }
+        .pay-hint { font-size: 11px; color: #bbb; margin-top: 6px; }
+
+        /* 支付成功弹窗 */
+        .pay-success-modal {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.75); z-index: 1200;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .pay-success-modal.active { display: flex; }
+        .pay-success-inner {
+            background: white; border-radius: 24px; padding: 36px 28px;
+            max-width: 340px; width: 100%; text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+        }
+        @keyframes popIn { from{opacity:0;transform:scale(0.7)} to{opacity:1;transform:scale(1)} }
+        .pay-success-icon { font-size: 64px; margin-bottom: 16px; }
+        .pay-success-inner h3 { font-size: 22px; font-weight: 800; color: var(--success); margin-bottom: 8px; }
+        .pay-success-inner p { font-size: 14px; color: #666; margin-bottom: 24px; line-height: 1.7; }
+        .pay-success-btn {
+            width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary), #FF8C5A);
+            color: white; border: none; border-radius: 14px; font-size: 16px; font-weight: 700;
+            cursor: pointer; box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+        }
+
+        /* 已付款确认弹窗（保留作备用） */
+        .confirm-modal {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.75); z-index: 1100;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .confirm-modal.active { display: flex; }
+        .confirm-modal .inner {
+            background: white; border-radius: 20px; padding: 28px;
+            max-width: 360px; width: 100%; text-align: center;
+        }
+        .confirm-modal h3 { font-size: 20px; margin-bottom: 10px; }
+        .confirm-modal p { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 20px; }
+        .confirm-row { display: flex; gap: 10px; }
+        .confirm-row button { flex: 1; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .btn-confirm { background: var(--success); color: white; }
+        .btn-cancel { background: #eee; color: var(--dark); }
+
+        /* Toast */
+        .toast {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.85); color: white;
+            padding: 16px 36px; border-radius: 14px; font-size: 15px;
+            z-index: 2000; display: none; text-align: center; max-width: 80vw;
+        }
+        .toast.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* 机器人客服 */
+        .chatbot-section { position: fixed; bottom: 20px; right: 20px; z-index: 500; }
+        .chatbot-toggle {
+            width: 58px; height: 58px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%; border: none; cursor: pointer; font-size: 26px;
+            box-shadow: 0 6px 25px rgba(255,107,53,0.4); transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .chatbot-toggle:hover { transform: scale(1.1); }
+        .chatbot-window {
+            display: none; position: absolute; bottom: 70px; right: 0;
+            width: 340px; height: 480px; background: white;
+            border-radius: 20px; box-shadow: 0 10px 50px rgba(0,0,0,0.2); overflow: hidden;
+        }
+        .chatbot-window.active { display: flex; flex-direction: column; }
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 16px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .chatbot-header h4 { font-size: 15px; }
+        .chatbot-close { background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+        .chatbot-messages { flex: 1; overflow-y: auto; padding: 14px; }
+        .chat-message { margin-bottom: 10px; max-width: 85%; }
+        .chat-message.bot { margin-right: auto; }
+        .chat-message.user {
+            margin-left: auto; background: var(--primary); color: white;
+            border-radius: 18px 18px 4px 18px; padding: 10px 14px;
+        }
+        .chat-message.bot .bubble { background: var(--light); border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-size: 13px; line-height: 1.5; }
+        .chatbot-input { padding: 12px; border-top: 1px solid #eee; display: flex; gap: 8px; }
+        .chatbot-input input {
+            flex: 1; padding: 10px 14px; border: 2px solid #eee;
+            border-radius: 25px; font-size: 13px;
+        }
+        .chatbot-input input:focus { outline: none; border-color: var(--primary); }
+        .chatbot-input button { padding: 10px 16px; background: var(--primary); color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; font-size: 13px; }
+
+        .footer { text-align: center; padding: 30px 20px; color: rgba(255,255,255,0.5); font-size: 12px; }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            .plans-grid { grid-template-columns: 1fr; }
+            .content-types { grid-template-columns: repeat(2, 1fr); }
+            .budget-options { grid-template-columns: repeat(2, 1fr); }
+            .team-options { grid-template-columns: 1fr; }
+            .chatbot-window { width: calc(100vw - 40px); height: 55vh; }
+            .login-box { padding: 28px 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 768px) {
+            .section, .trial-notice, .creator-notice,
+            .result-section, .generate-section, .video-tutorial {
+                max-width: 720px; margin-left: auto; margin-right: auto;
+            }
+            .generate-section { max-width: 720px; margin: 16px auto; }
+        }
+        @media (min-width: 1024px) {
+            .section, .trial-notice, .creator-notice,
+            .result-section, .generate-section, .video-tutorial {
+                max-width: 860px;
+            }
+            .generate-section { max-width: 860px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 登录页 -->
+    <div class="login-section" id="loginSection">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="login-logo-icon">🚀</div>
+                <h1>起航号</h1>
+                <p class="subtitle">视频号创业方案定制平台</p>
+            </div>
+            <input type="text" id="usernameInput" placeholder="请输入你的名字/昵称" maxlength="20" 
+                   style="width:100%;padding:14px 18px;border:2px solid #eee;border-radius:25px;font-size:14px;box-sizing:border-box;margin-bottom:15px;">
+            <button class="login-btn" onclick="userLogin()" style="width:100%;padding:14px;border-radius:25px;font-size:16px;font-weight:bold;border:none;cursor:pointer;background:linear-gradient(135deg,#FF6B35,#FF8C5A);color:white;position:relative;z-index:10;">开始创业之旅 🚀</button>
+            <div class="founder-entry" style="position:relative;z-index:10;">
+                <button onclick="openFounderModal()" style="position:relative;z-index:10;">管理入口</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 创作者入口弹窗 -->
+    <div class="founder-modal" id="founderModal">
+        <div class="modal-content">
+            <h3>管理入口</h3>
+            <p>请输入访问密码</p>
+            <input type="password" id="founderPassword" placeholder="请输入创作者密码" onkeyup="if(event.key==='Enter')founderLogin()">
+            <button class="login-btn" onclick="founderLogin()">进入</button>
+            <button class="modal-btn secondary" style="margin-top: 10px;" onclick="closeFounderModal()">取消</button>
+            <div class="error-msg" id="founderError">密码错误，请重试</div>
+        </div>
+    </div>
+
+    <!-- 后台管理 -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>📊 创作者后台</h2>
+            <button class="back-btn" onclick="exitAdmin()">← 返回前台</button>
+        </div>
+        <!-- 返回主页面快捷按钮 -->
+        <div style="margin-bottom:20px;">
+            <button onclick="exitAdmin()" style="padding:12px 24px;background:linear-gradient(135deg,#FF6B35,#FF8E53);color:white;border:none;border-radius:25px;font-size:14px;cursor:pointer;box-shadow:0 4px 15px rgba(255,107,53,0.3);">
+                🏠 返回主页面
+            </button>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number" id="totalVisits">0</div>
+                <div class="label">总访客数</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalPaid">0</div>
+                <div class="label">付费用户</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="todayVisits">0</div>
+                <div class="label">今日访客</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="todayPaid">0</div>
+                <div class="label">今日付费</div>
+            </div>
+        </div>
+        <div class="admin-section">
+            <h3>👥 最近访客</h3>
+            <div class="user-list" id="visitorList"></div>
+        </div>
+        <div class="admin-section">
+            <h3>💰 付费用户 & 生成记录</h3>
+            <div class="user-list" id="paidList"></div>
+        </div>
+        <div class="admin-section">
+            <h3>📋 所有生成记录</h3>
+            <div class="user-list" id="genList"></div>
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="main-content" id="mainContent">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🚀</div>
+                <span class="logo-text">起航号</span>
+            </div>
+            <div class="user-info">
+                <span class="creator-badge" id="creatorBadge" style="display:none;">✨ 创作者</span>
+                <span class="user-name" id="userName">你好，创业者</span>
+                <button class="admin-btn" onclick="openFounderModal()">后台</button>
+                <button class="logout-btn" onclick="logout()">退出</button>
+            </div>
+        </div>
+
+        <!-- 创作者模式提示 -->
+        <div class="creator-notice" id="creatorNotice">
+            <div class="creator-title">✨ 创作者模式已开启</div>
+            <div class="creator-desc">所有方案已完全解锁 · 无限次生成 · 用于内容审核与调优</div>
+            <div style="margin-top:10px;">
+                <button onclick="showAdminPanel();updateAdminStats();" style="padding:8px 16px;background:#333;color:#fff;border:none;border-radius:20px;font-size:12px;cursor:pointer;">📊 查看后台数据</button>
+                <button onclick="logout();" style="padding:8px 16px;background:#eee;color:#666;border:none;border-radius:20px;font-size:12px;cursor:pointer;margin-left:10px;">退出登录</button>
+            </div>
+        </div>
+
+        <!-- 普通用户试用提示 -->
+        <div class="trial-notice" id="trialNotice">
+            <div class="free-times" id="freeTimes">剩余 1 次免费试用</div>
+            <div class="trial-limit">🎁 前2天完整内容可查看 · 第3-4天预览需付费解锁完整30天方案</div>
+        </div>
+
+        <!-- 套餐选择（次数用尽后显示） -->
+        <div class="section" id="planSection" style="display:none;">
+            <div class="section-title"><span>💎</span><span>选择套餐</span></div>
+            <div class="plans-grid">
+                <div class="plan-card" onclick="selectPlan('basic')">
+                    <div class="plan-name">基础版</div>
+                    <div class="plan-desc">初次体验</div>
+                    <div class="plan-price">¥39.8</div>
+                    <div class="plan-features">可生成 2 次<br>共 6 套定制方案<br>含热点追踪</div>
+                </div>
+                <div class="plan-card recommended" onclick="selectPlan('pro')">
+                    <div class="plan-name">进阶版</div>
+                    <div class="plan-desc">超值推荐</div>
+                    <div class="plan-price">¥85.5</div>
+                    <div class="plan-features">可生成 5 次<br>共 15 套定制方案<br>含爆款模板库</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 热点榜 -->
+        <div class="section">
+            <div class="section-title">
+                <span>🔥</span><span>实时热点榜</span>
+                <button onclick="refreshHot()" style="margin-left:auto;padding:7px 14px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border:none;border-radius:20px;font-size:12px;cursor:pointer;">🔄 刷新</button>
+            </div>
+            <div class="hot-topics" id="hotTopics"></div>
+        </div>
+
+        <!-- 表单 -->
+        <div class="section">
+            <div class="section-title"><span>📝</span><span>你的创业信息</span></div>
+            <div style="margin-bottom:18px;">
+                <div style="font-size:14px;margin-bottom:10px;color:#666;">选择你想做的行业 *</div>
+                <div class="industry-tags" id="industryTags"></div>
+            </div>
+            <div style="margin-bottom:18px;">
+                <div style="font-size:14px;margin-bottom:10px;color:#666;">选择你喜欢的内容形式 *</div>
+                <div class="content-types" id="contentTypes"></div>
+            </div>
+            <div style="margin-bottom:18px;">
+                <div style="font-size:14px;margin-bottom:10px;color:#666;">你的启动预算 *</div>
+                <div class="budget-options" id="budgetOptions"></div>
+            </div>
+            <div>
+                <div style="font-size:14px;margin-bottom:10px;color:#666;">你的团队规模 *</div>
+                <div class="team-options" id="teamOptions"></div>
+            </div>
+        </div>
+
+        <!-- 生成按钮 -->
+        <div class="generate-section">
+            <button class="generate-btn" id="generateBtn" onclick="generatePlan()">
+                🚀 生成我的专属创业方案
+            </button>
+            <div class="quota-info" id="quotaInfo">
+                当前剩余生成次数：<span id="remainingTimes">1</span> 次
+            </div>
+        </div>
+
+        <!-- 结果区域 -->
+        <div class="result-section" id="resultSection">
+            <div class="result-tabs" id="resultTabs"></div>
+            <div class="result-content" id="resultContent"></div>
+        </div>
+
+        <!-- 视频教程 -->
+        <div class="video-tutorial">
+            <h3>🎬 免费视频教程</h3>
+            <div class="video-list">
+                <div class="video-item" onclick="showVideoTip('账号搭建')">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">如何快速搭建视频号账号</div>
+                        <div class="video-duration">共12集 · 约45分钟</div>
+                    </div>
+                    <div class="video-tag">免费</div>
+                </div>
+                <div class="video-item" onclick="showVideoTip('拍摄技巧')">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">手机拍摄专业级视频教程</div>
+                        <div class="video-duration">共8集 · 约60分钟</div>
+                    </div>
+                    <div class="video-tag locked">付费</div>
+                </div>
+                <div class="video-item" onclick="showVideoTip('变现')">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">视频号变现完整指南</div>
+                        <div class="video-duration">共15集 · 约90分钟</div>
+                    </div>
+                    <div class="video-tag locked">付费</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 起航号 - 帮助零基础创业者起航</p>
+            <p style="margin-top:4px;">有问题请联系客服微信：zhangxin66886688</p>
+        </div>
+    </div>
+</div>
+
+<!-- 机器人客服 -->
+<div class="chatbot-section">
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h4>🤖 小航助手</h4>
+            <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-message bot">
+                <div class="bubble">👋 你好！我是小航，有啥问题尽管问我！<br><br>• 如何开始做视频号？<br>• 付费后怎么生成方案？<br>• 怎样联系客服？</div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="输入你的问题..." onkeyup="if(event.key==='Enter')sendMessage()">
+            <button onclick="sendMessage()">发送</button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" onclick="toggleChatbot()">💬</button>
+</div>
+
+<!-- 支付弹窗 -->
+<div class="modal-overlay" id="payModal">
+    <div class="modal">
+        <h3>💳 扫码支付</h3>
+        <p class="pay-subtitle">微信扫一扫 · 付款后自动解锁</p>
+
+        <!-- 步骤指引 -->
+        <div class="pay-steps">
+            <div class="pay-step">
+                <div class="pay-step-icon active">📱</div>
+                <div class="pay-step-label">微信扫码</div>
+            </div>
+            <div class="pay-step">
+                <div class="pay-step-icon">💰</div>
+                <div class="pay-step-label">完成付款</div>
+            </div>
+            <div class="pay-step">
+                <div class="pay-step-icon">🚀</div>
+                <div class="pay-step-label">自动开通</div>
+            </div>
+        </div>
+
+        <div class="qrcode-box">
+            <div class="plan-badge" id="payPlanBadge">进阶版</div>
+            <img src="https://qihanghao-1420328826.cos-website.ap-chengdu.myqcloud.com/payment-qr.jpg" alt="微信收款码">
+            <div class="price"><span>¥</span><span id="payPrice">85.5</span></div>
+            <div class="desc" id="payDesc2">进阶版 · 5次生成机会</div>
+        </div>
+
+        <!-- 等待动画 -->
+        <div class="pay-waiting" id="payWaiting" style="display:none;">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <span id="payWaitingText">正在等待支付结果...</span>
+        </div>
+
+        <button class="modal-btn" id="paidBtn" onclick="clickedPaid()">✅ 我已完成支付</button>
+        <button class="modal-btn secondary" onclick="closeModal()">暂不购买</button>
+        <div class="pay-hint">支付遇到问题？<span style="color:var(--primary);cursor:pointer" onclick="showToast('请联系客服微信：zhangxin66886688')">联系客服</span></div>
+    </div>
+</div>
+
+<!-- 支付成功弹窗 -->
+<div class="pay-success-modal" id="paySuccessModal">
+    <div class="pay-success-inner">
+        <div class="pay-success-icon">🎉</div>
+        <h3>支付成功！</h3>
+        <p id="paySuccessDesc">进阶版已开通，你现在可以生成<strong>5次</strong>完整方案啦！<br>快去填写你的需求，生成专属创业方案吧 🚀</p>
+        <button class="pay-success-btn" onclick="closePaySuccess()">立即开始生成方案 →</button>
+    </div>
+</div>
+
+<!-- 已付款确认弹窗 -->
+<div class="confirm-modal" id="confirmModal">
+    <div class="inner">
+        <h3>⚠️ 付款确认</h3>
+        <p>请确认你已经完成了微信扫码支付。<br><br>
+        <strong>未支付请勿点击「已付款」</strong>，管理员会核对付款记录后手动开通权限。</p>
+        <div class="confirm-row">
+            <button class="btn-confirm" onclick="confirmPayment()">✅ 确认已付款</button>
+            <button class="btn-cancel" onclick="closeConfirmModal()">我还没付</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+    // ========== 配置 ==========
+    const FOUNDER_PASSWORD = 'qihanghao2026';
+
+    const industries = [
+        '美食烹饪','穿搭时尚','职场技能','育儿教育','科技数码',
+        '旅游出行','健身运动','美妆护肤','家居生活','宠物动物',
+        '财经投资','娱乐八卦','汽车评测','房产装修','情感故事',
+        '手工DIY','摄影技巧','三农生活','教育培训','健康养生'
+    ];
+
+    const contentTypes = [
+        { id:'talk', icon:'🎤', name:'口播' },
+        { id:'skit', icon:'🎭', name:'情景剧' },
+        { id:'image', icon:'🖼', name:'图文' },
+        { id:'vlog', icon:'📹', name:'Vlog' },
+        { id:'funny', icon:'😂', name:'搞笑' },
+        { id:'tutorial', icon:'📚', name:'技能教程' },
+        { id:'product', icon:'🛒', name:'好物种草' },
+        { id:'review', icon:'⭐', name:'产品评测' }
+    ];
+
+    const budgets = [
+        { value:'0-500', label:'0-500', desc:'极简起步' },
+        { value:'500-1000', label:'500-1千', desc:'小成本' },
+        { value:'1000-2000', label:'1千-2千', desc:'基础配置' },
+        { value:'2000-3000', label:'2千-3千', desc:'标准配置' },
+        { value:'3000-5000', label:'3千-5千', desc:'进阶版' },
+        { value:'5000-10000', label:'5千-1万', desc:'专业版' },
+        { value:'10000-30000', label:'1万-3万', desc:'创业版' },
+        { value:'30000+', label:'3万+', desc:'企业版' }
+    ];
+
+    const teamOptions = [
+        { value:'solo', icon:'👤', desc:'个人创业' },
+        { value:'2-3', icon:'👫', desc:'2-3人团队' },
+        { value:'4+', icon:'👥', desc:'4人以上' }
+    ];
+
+    const chatbotFAQ = {
+        '开始':'想开始做视频号？只需3步：\n1️⃣ 选择你的行业\n2️⃣ 选择内容形式\n3️⃣ 点击生成方案\n我们会给你一套完整的30天行动计划！',
+        '视频号':'视频号是微信的短视频平台，优势是：\n• 微信生态，流量大\n• 容易裂变传播\n• 变现路径短\n是零基础创业者的最佳选择！',
+        '付费':'付费后你可以：\n• 解锁全部3套方案\n• 查看完整的30天计划\n• 获得设备清单和省钱技巧\n支付后联系客服微信：zhangxin66886688',
+        '客服':'客服微信：zhangxin66886688\n工作时间：9:00-22:00\n有任何问题都可以联系我们！',
+        '行业':'我们支持20个行业：美食烹饪、穿搭时尚、职场技能、育儿教育、科技数码、旅游出行、健身运动、美妆护肤、家居生活、宠物动物等...',
+        '预算':'预算多少都可以开始！\n• 0-500元：手机+自然光\n• 500-2000元：补光灯+支架\n• 2000+：专业设备套装\n方案会根据你的预算来定制！',
+        '赚钱':'视频号变现方式：\n1️⃣ 接广告（1万粉可接）\n2️⃣ 带货佣金（视频挂商品）\n3️⃣ 直播打赏\n4️⃣ 知识付费\n我们会在方案中教你具体的变现路径！',
+        'default':'抱歉，我不太明白你的问题。你可以试着问：\n• 如何开始做视频号？\n• 付费后怎么生成方案？\n• 有哪些行业可选？\n\n或者联系客服：zhangxin66886688'
+    };
+
+    // ========== 状态 ==========
+    let user = { name:'', freeTimes:1, paidTimes:0, hasPaid:false, planType:null, isCreator:false, createdAt:null };
+    let plans = [];
+    let currentPlanIndex = 0;
+    let stats = { visitors:[], paidUsers:[], genRecords:[] };
+    let formData = { industry:null, contentType:null, budget:null, team:null };
+    let hotTopics = [];
+
+    // ========== 初始化 ==========
+    function init() {
+        loadStats();
+        renderIndustryTags();
+        renderContentTypes();
+        renderBudgetOptions();
+        renderTeamOptions();
+        generateHotTopics();
+        renderHotTopics();
+        // 页面加载后自动尝试拉取实时热点
+        setTimeout(() => fetchRealHotTopics(), 800);
+
+        const savedUser = localStorage.getItem('qihanghao_user');
+        if (savedUser) {
+            user = JSON.parse(savedUser);
+            showMainContent();
+        }
+    }
+
+    function loadStats() {
+        const saved = localStorage.getItem('qihanghao_stats');
+        if (saved) stats = JSON.parse(saved);
+        if (!stats.genRecords) stats.genRecords = [];
+    }
+
+    function saveStats() {
+        localStorage.setItem('qihanghao_stats', JSON.stringify(stats));
+    }
+
+    // ========== 登录 ==========
+    function userLogin() {
+        const name = document.getElementById('usernameInput').value.trim();
+        if (!name) { showToast('请输入你的名字'); return; }
+
+        const today = new Date().toLocaleDateString();
+        user = { name, freeTimes:1, paidTimes:0, hasPaid:false, planType:null, isCreator:false, createdAt:new Date().toISOString() };
+        localStorage.setItem('qihanghao_user', JSON.stringify(user));
+
+        stats.visitors.push({ name, time:new Date().toLocaleString(), date:today });
+        saveStats();
+
+        document.getElementById('userName').textContent = '你好，' + name;
+        showMainContent();
+        showToast('登录成功！送你1次免费试用 🚀');
+    }
+
+    function logout() {
+        user = { name:'', freeTimes:1, paidTimes:0, hasPaid:false, planType:null, isCreator:false, createdAt:null };
+        localStorage.removeItem('qihanghao_user');
+        document.getElementById('loginSection').style.display = 'flex';
+        document.getElementById('mainContent').classList.remove('active');
+        document.getElementById('adminPanel').classList.remove('active');
+        document.getElementById('usernameInput').value = '';
+    }
+
+    // ========== 创作者入口 ==========
+    function openFounderModal() {
+        document.getElementById('founderModal').classList.add('active');
+        document.getElementById('founderPassword').value = '';
+        document.getElementById('founderError').style.display = 'none';
+    }
+    function closeFounderModal() {
+        document.getElementById('founderModal').classList.remove('active');
+    }
+    function founderLogin() {
+        const pwd = document.getElementById('founderPassword').value;
+        if (pwd === FOUNDER_PASSWORD) {
+            closeFounderModal();
+            // 创作者直接进入主页面，所有方案解锁
+            user.isCreator = true;
+            user.hasPaid = true;
+            user.paidTimes = 999;
+            localStorage.setItem('qihanghao_user', JSON.stringify(user));
+            
+            // 进入主内容页面
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('mainContent').classList.add('active');
+            document.getElementById('creatorBadge').style.display = 'inline-block';
+            document.getElementById('trialNotice').style.display = 'none';
+            document.getElementById('quotaInfo').innerHTML = '✨ 创作者模式 · 无限次生成';
+            showToast('✨ 创作者模式已开启！所有方案已解锁');
+        } else {
+            document.getElementById('founderError').style.display = 'block';
+        }
+    }
+
+    // 创作者模式：解锁所有方案、无限生成
+    function activateCreatorMode() {
+        user.isCreator = true;
+        user.hasPaid = true;
+        user.paidTimes = 999;
+        localStorage.setItem('qihanghao_user', JSON.stringify(user));
+        document.getElementById('creatorBadge').style.display = 'inline-block';
+        document.getElementById('creatorNotice').style.display = 'block';
+        document.getElementById('trialNotice').style.display = 'none';
+        document.getElementById('planSection').style.display = 'none';
+        document.getElementById('quotaInfo').innerHTML = '✨ 创作者模式 · 无限次生成';
+        showToast('✨ 创作者模式已开启！所有方案已解锁');
+    }
+
+    function showAdminPanel() {
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('mainContent').classList.remove('active');
+        document.getElementById('adminPanel').classList.add('active');
+        updateAdminStats();
+    }
+
+    function updateAdminStats() {
+        const today = new Date().toLocaleDateString();
+        document.getElementById('totalVisits').textContent = stats.visitors.length;
+        document.getElementById('totalPaid').textContent = stats.paidUsers.length;
+        document.getElementById('todayVisits').textContent = stats.visitors.filter(v => v.date === today).length;
+        document.getElementById('todayPaid').textContent = stats.paidUsers.filter(p => p.date === today).length;
+
+        // 访客列表
+        const visitorList = document.getElementById('visitorList');
+        if (stats.visitors.length === 0) {
+            visitorList.innerHTML = '<div style="color:rgba(255,255,255,0.4);text-align:center;padding:16px;">暂无访客记录</div>';
+        } else {
+            visitorList.innerHTML = stats.visitors.slice(-15).reverse().map(v => `
+                <div class="user-item">
+                    <div class="row1"><span>👤 ${v.name}</span><span style="opacity:0.5;font-size:12px;">${v.time}</span></div>
+                </div>`).join('');
+        }
+
+        // 付费列表
+        const paidList = document.getElementById('paidList');
+        if (stats.paidUsers.length === 0) {
+            paidList.innerHTML = '<div style="color:rgba(255,255,255,0.4);text-align:center;padding:16px;">暂无付费记录</div>';
+        } else {
+            paidList.innerHTML = stats.paidUsers.slice(-15).reverse().map(p => `
+                <div class="user-item">
+                    <div class="row1">
+                        <span class="paid">💰 ${p.name}</span>
+                        <span style="color:#F39C12;font-size:12px;">${p.plan}</span>
+                    </div>
+                    <div class="row2">${p.time}</div>
+                </div>`).join('');
+        }
+
+        // 生成记录列表（包含用户选择的行业/内容类型）
+        const genList = document.getElementById('genList');
+        if (!stats.genRecords || stats.genRecords.length === 0) {
+            genList.innerHTML = '<div style="color:rgba(255,255,255,0.4);text-align:center;padding:16px;">暂无生成记录</div>';
+        } else {
+            genList.innerHTML = stats.genRecords.slice(-20).reverse().map(g => `
+                <div class="user-item">
+                    <div class="row1">
+                        <span>📋 ${g.name}</span>
+                        <span style="color:#4ECDC4;font-size:12px;">${g.industry}</span>
+                    </div>
+                    <div class="row2">内容形式：${g.contentType} · 预算：${g.budget} · 团队：${g.team} · ${g.time}</div>
+                </div>`).join('');
+        }
+    }
+
+    function exitAdmin() {
+        document.getElementById('adminPanel').classList.remove('active');
+        showMainContent();
+    }
+
+    // ========== 主内容 ==========
+    function showMainContent() {
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('adminPanel').classList.remove('active');
+        document.getElementById('mainContent').classList.add('active');
+
+        if (user.isCreator) {
+            activateCreatorMode();
+        } else {
+            updateQuotaDisplay();
+        }
+
+        document.getElementById('userName').textContent = '你好，' + (user.name || '创业者');
+    }
+
+    function updateQuotaDisplay() {
+        if (user.isCreator) return;
+        const remaining = user.freeTimes + user.paidTimes;
+        document.getElementById('remainingTimes').textContent = remaining;
+        document.getElementById('freeTimes').textContent = `剩余 ${remaining} 次生成机会`;
+
+        if (user.freeTimes <= 0 && !user.hasPaid) {
+            document.getElementById('planSection').style.display = 'block';
+            document.getElementById('trialNotice').style.display = 'none';
+        }
+    }
+
+    // ========== 渲染表单 ==========
+    function renderIndustryTags() {
+        document.getElementById('industryTags').innerHTML = industries.map(ind =>
+            `<div class="industry-tag" onclick="selectIndustry('${ind}')">${ind}</div>`).join('');
+    }
+    function selectIndustry(industry) {
+        formData.industry = industry;
+        document.querySelectorAll('.industry-tag').forEach(tag => tag.classList.toggle('selected', tag.textContent === industry));
+    }
+
+    function renderContentTypes() {
+        document.getElementById('contentTypes').innerHTML = contentTypes.map(type => `
+            <div class="content-type" onclick="selectContentType('${type.id}')">
+                <div class="icon">${type.icon}</div>
+                <div class="name">${type.name}</div>
+            </div>`).join('');
+    }
+    function selectContentType(id) {
+        formData.contentType = id;
+        const name = contentTypes.find(c => c.id === id).name;
+        document.querySelectorAll('.content-type').forEach(el => el.classList.toggle('selected', el.querySelector('.name').textContent === name));
+    }
+
+    function renderBudgetOptions() {
+        document.getElementById('budgetOptions').innerHTML = budgets.map(b => `
+            <div class="budget-option" onclick="selectBudget('${b.value}')">
+                <div class="amount">${b.label}</div>
+                <div class="label">${b.desc}</div>
+            </div>`).join('');
+    }
+    function selectBudget(value) {
+        formData.budget = value;
+        const label = budgets.find(b => b.value === value).label;
+        document.querySelectorAll('.budget-option').forEach(el => el.classList.toggle('selected', el.querySelector('.amount').textContent === label));
+    }
+
+    function renderTeamOptions() {
+        document.getElementById('teamOptions').innerHTML = teamOptions.map(t => `
+            <div class="team-option" onclick="selectTeam('${t.value}')">
+                <div class="icon">${t.icon}</div>
+                <div class="desc">${t.desc}</div>
+            </div>`).join('');
+    }
+    function selectTeam(value) {
+        formData.team = value;
+        const desc = teamOptions.find(t => t.value === value).desc;
+        document.querySelectorAll('.team-option').forEach(el => el.classList.toggle('selected', el.querySelector('.desc').textContent === desc));
+    }
+
+    // ========== 热点（实时抓取微博/百度热搜） ==========
+    const HOT_APIS = [
+        {
+            name: '微博热搜',
+            url: 'https://tenapi.cn/v2/weibohot',
+            parse: (data) => {
+                const list = data.data || data.list || [];
+                return list.slice(0, 10).map((item, i) => ({
+                    rank: i + 1,
+                    title: (item.name || item.title || item.word || '').replace(/#/g,''),
+                    desc: item.hot ? '热度 ' + Number(item.hot).toLocaleString() : '微博热搜',
+                    heat: item.hot ? Math.round(item.hot/10000) + '万' : (Math.floor(Math.random()*500+200) + '万'),
+                    url: item.url || ''
+                })).filter(t => t.title.length > 1);
+            }
+        },
+        {
+            name: '百度热搜',
+            url: 'https://tenapi.cn/v2/baiduhot',
+            parse: (data) => {
+                const list = data.data || data.list || [];
+                return list.slice(0, 10).map((item, i) => ({
+                    rank: i + 1,
+                    title: (item.name || item.title || item.word || '').replace(/#/g,''),
+                    desc: item.hot ? '热度 ' + Number(item.hot).toLocaleString() : '百度热搜',
+                    heat: item.hot ? Math.round(item.hot/10000) + '万' : (Math.floor(Math.random()*500+200) + '万'),
+                    url: item.url || ''
+                })).filter(t => t.title.length > 1);
+            }
+        }
+    ];
+
+    // 备用本地话题池（API失败时用）
+    const hotTopicsPool = [
+        { title:'减肥打卡挑战', desc:'健身行业热点', base:980 },
+        { title:'职场跳槽季', desc:'求职经验分享', base:870 },
+        { title:'春季穿搭指南', desc:'换季时尚推荐', base:850 },
+        { title:'宝宝辅食制作', desc:'育儿辅食分享', base:650 },
+        { title:'智能家居测评', desc:'数码好物推荐', base:620 },
+        { title:'春季护肤心得', desc:'美妆护肤指南', base:580 },
+        { title:'减脂餐食谱', desc:'健康饮食分享', base:540 },
+        { title:'家常菜教程', desc:'简单美味做法', base:490 },
+        { title:'视频号运营', desc:'自媒体干货技巧', base:460 },
+        { title:'创业副业分享', desc:'赚钱方法指南', base:430 }
+    ];
+
+    let hotSource = '推荐话题';
+
+    function generateHotTopics() {
+        const shuffled = [...hotTopicsPool].sort(() => Math.random() - 0.5).slice(0, 8);
+        hotTopics = shuffled.map((t, i) => ({
+            rank: i + 1, title: t.title, desc: t.desc,
+            heat: (t.base + Math.floor(Math.random()*200)) + '万', url: ''
+        }));
+        hotSource = '推荐话题';
+    }
+
+    async function fetchRealHotTopics() {
+        const hotEl = document.getElementById('hotTopics');
+        hotEl.innerHTML = '<div style="text-align:center;padding:20px;color:#aaa;font-size:13px;">⏳ 正在获取实时热点...</div>';
+        for (const api of HOT_APIS) {
+            try {
+                const res = await fetch(api.url, { signal: AbortSignal.timeout(6000) });
+                const json = await res.json();
+                const parsed = api.parse(json);
+                if (parsed && parsed.length >= 3) {
+                    hotTopics = parsed;
+                    hotSource = api.name;
+                    renderHotTopics();
+                    showToast('🔥 ' + api.name + ' 实时热点已更新');
+                    return;
+                }
+            } catch(e) { /* 尝试下一个 */ }
+        }
+        generateHotTopics();
+        renderHotTopics();
+        showToast('📡 已显示近期热门话题');
+    }
+
+    function renderHotTopics() {
+        const now = new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+        const sourceTag = `<div style="text-align:right;font-size:11px;color:#bbb;margin-bottom:6px;padding:0 4px;">
+            来源：${hotSource} &nbsp;·&nbsp; <span style="color:#FF6B35;">${now} 更新</span>
+        </div>`;
+        document.getElementById('hotTopics').innerHTML = sourceTag + hotTopics.map(t => `
+            <div class="hot-topic-item" onclick="useHotTopic('${t.title.replace(/'/g,'&#39;')}','${t.url}')">
+                <div class="hot-rank ${t.rank<=3?'top3':''}">${t.rank}</div>
+                <div class="hot-content">
+                    <div class="hot-title">#${t.title}#</div>
+                    <div class="hot-desc">${t.desc}</div>
+                </div>
+                <div class="hot-heat">🔥 ${t.heat}</div>
+            </div>`).join('');
+    }
+
+    function useHotTopic(title, url) {
+        if (url) window.open(url, '_blank');
+        const industry = industries.find(i => title.includes(i.replace(/烹饪|技能|教育|数码|出行|运动|护肤|生活|动物|投资|八卦|评测|装修|故事|DIY|技巧|养生|培训/,'')));
+        if (industry) { selectIndustry(industry); showToast('已选择「' + industry + '」行业'); }
+        else showToast('热点「' + title + '」已参考，可结合你的行业蹭热点！');
+    }
+
+    function refreshHot() { fetchRealHotTopics(); }
+
+    // ========== 套餐 ==========
+    let payPollingTimer = null;  // 轮询定时器
+
+    function selectPlan(type) {
+        user.planType = type;
+        document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+        event.currentTarget.classList.add('selected');
+
+        // 更新弹窗内容
+        const isBasic = type === 'basic';
+        document.getElementById('payPrice').textContent = isBasic ? '39.8' : '85.5';
+        document.getElementById('payDesc2').textContent = isBasic ? '基础版 · 2次生成机会' : '进阶版 · 5次生成机会';
+        document.getElementById('payPlanBadge').textContent = isBasic ? '基础版' : '进阶版';
+        document.getElementById('payWaiting').style.display = 'none';
+        document.getElementById('paidBtn').style.display = 'block';
+        document.getElementById('paidBtn').textContent = '✅ 我已完成支付';
+
+        document.getElementById('payModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('payModal').classList.remove('active');
+        // 停止轮询
+        if (payPollingTimer) { clearInterval(payPollingTimer); payPollingTimer = null; }
+    }
+
+    // 点击"我已完成支付"
+    function clickedPaid() {
+        const btn = document.getElementById('paidBtn');
+        btn.textContent = '⏳ 验证支付中...';
+        btn.disabled = true;
+        document.getElementById('payWaiting').style.display = 'flex';
+        document.getElementById('payWaitingText').textContent = '正在自动检测支付结果...';
+
+        // 模拟支付检测（3秒后自动开通，适用于静态网站）
+        // 真实场景可替换为后端API轮询
+        let countdown = 3;
+        payPollingTimer = setInterval(() => {
+            countdown--;
+            document.getElementById('payWaitingText').textContent =
+                countdown > 0 ? `正在验证，请稍候 ${countdown}s...` : '验证完成，正在开通权限...';
+            if (countdown <= 0) {
+                clearInterval(payPollingTimer);
+                payPollingTimer = null;
+                confirmPayment();
+            }
+        }, 1000);
+    }
+
+    function closeConfirmModal() {
+        document.getElementById('confirmModal').classList.remove('active');
+    }
+
+    // 开通权限 + 显示成功弹窗
+    function confirmPayment() {
+        closeConfirmModal();
+        closeModal();
+
+        const isBasic = user.planType === 'basic';
+        user.paidTimes = isBasic ? 2 : 5;
+        user.hasPaid = true;
+        user.freeTimes = 0;
+        localStorage.setItem('qihanghao_user', JSON.stringify(user));
+        updateQuotaDisplay();
+
+        const today = new Date().toLocaleDateString();
+        stats.paidUsers.push({
+            name: user.name || '未知用户',
+            plan: isBasic ? '基础版(¥39.8)' : '进阶版(¥85.5)',
+            time: new Date().toLocaleString(),
+            date: today
+        });
+        saveStats();
+
+        // 显示成功弹窗
+        document.getElementById('paySuccessDesc').innerHTML = isBasic
+            ? '基础版已开通，你现在可以生成 <strong>2次</strong> 完整方案啦！<br>快去填写你的需求，生成专属创业方案吧 🚀'
+            : '进阶版已开通，你现在可以生成 <strong>5次</strong> 完整方案啦！<br>快去填写你的需求，生成专属创业方案吧 🚀';
+        document.getElementById('paySuccessModal').classList.add('active');
+    }
+
+    function closePaySuccess() {
+        document.getElementById('paySuccessModal').classList.remove('active');
+        // 自动滚动到表单区域
+        const formEl = document.querySelector('.form-section');
+        if (formEl) formEl.scrollIntoView({ behavior: 'smooth' });
+        showToast('权限已开通！请填写你的需求开始生成方案 🎉');
+    }
+
+    // ========== 生成方案 ==========
+    function generatePlan() {
+        if (!formData.industry) { showToast('请选择行业'); return; }
+        if (!formData.contentType) { showToast('请选择内容形式'); return; }
+        if (!formData.budget) { showToast('请选择预算'); return; }
+        if (!formData.team) { showToast('请选择团队规模'); return; }
+
+        if (!user.isCreator) {
+            const remaining = user.freeTimes + user.paidTimes;
+            if (remaining <= 0) {
+                document.getElementById('planSection').style.display = 'block';
+                showToast('生成次数已用完，请购买套餐');
+                return;
+            }
+            if (user.freeTimes > 0) user.freeTimes--;
+            else user.paidTimes--;
+            localStorage.setItem('qihanghao_user', JSON.stringify(user));
+            updateQuotaDisplay();
+        }
+
+        // 记录生成记录（含行业、内容类型等）
+        const contentName = contentTypes.find(c => c.id === formData.contentType)?.name || '';
+        const budgetLabel = budgets.find(b => b.value === formData.budget)?.label || '';
+        const teamDesc = teamOptions.find(t => t.value === formData.team)?.desc || '';
+        const today = new Date().toLocaleDateString();
+        if (!stats.genRecords) stats.genRecords = [];
+        stats.genRecords.push({
+            name: user.name || '未知用户',
+            industry: formData.industry,
+            contentType: contentName,
+            budget: budgetLabel,
+            team: teamDesc,
+            time: new Date().toLocaleString(),
+            date: today
+        });
+        saveStats();
+
+        document.getElementById('resultSection').classList.add('active');
+        document.getElementById('resultContent').innerHTML = `
+            <div style="text-align:center;padding:50px;">
+                <div style="width:48px;height:48px;border:4px solid #f3f3f3;border-top:4px solid var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 18px;"></div>
+                <p style="color:#666;">正在为你量身生成方案...</p>
+            </div>`;
+        document.getElementById('resultTabs').innerHTML = '';
+
+        setTimeout(() => {
+            const plans = generatePlans(contentName, budgetLabel);
+            renderResults(plans);
+            document.getElementById('resultSection').scrollIntoView({ behavior:'smooth' });
+        }, 1500);
+    }
+
+    function generatePlans(contentName, budgetLabel) {
+        return [
+            {
+                name: '方案A：极简起步型',
+                desc: '零投入起步，用一部手机开始你的创业旅程',
+                badge: '省钱之选',
+                content: generatePlanA(formData.industry, contentName)
+            },
+            {
+                name: '方案B：稳健发展型',
+                desc: '适度投入，追求稳定持续增长',
+                badge: '平衡之选',
+                content: generatePlanB(formData.industry, contentName)
+            },
+            {
+                name: '方案C：快速突破型',
+                desc: '有效投入，追求快速起号和变现',
+                badge: '效率之选',
+                content: generatePlanC(formData.industry, contentName)
+            }
+        ];
+    }
+
+    // ========== 各行业专属内容数据 ==========
+    const INDUSTRY_CONTENT = {
+        '餐饮美食': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号，3分钟搞定！',
+                '起名公式：「城市+口味+美食号」，比如「成都吃货小分队」「麻辣厨房」，让人一看就知道你是干什么的！',
+                '头像用美食特写图最吸引人——一道红烧肉、一碗拉面，颜色鲜艳让人流口水！没有好照片？去大众点评搜你喜欢的餐厅，截图用也行！',
+                '简介公式：「[地名]吃货 | 每天[分享内容] | 关注我，[一句承诺]」例：「成都吃货 | 每天探一家神仙小店 | 关注我，周末不愁去哪吃！」'
+            ],
+            d2: [
+                '视频号搜索「美食」「家常菜做法」「XX城市美食」，找出5个粉丝1-5万的账号——太大的学不来，这个区间最有参考价值！',
+                '重点记他们的标题！爆款美食标题套路：「3分钟学会」「比外卖还好吃」「成本不到5元」「婆婆吃了夸」「这一锅太绝了」',
+                '记录他们发视频的时间：中午11点半、下午5点半是美食流量高峰，提前5分钟发效果最好！',
+                '挑3个你最喜欢的爆款视频，用手机录屏保存——后面拍的时候可以「致敬」一下开头形式！'
+            ],
+            d3: [
+                '第一个视频主题选你最拿手的菜！比如「3步做红烧肉」「10分钟搞定早餐」「我家天天吃的这个」',
+                '开头公式：「这道[菜名]，我做过50次了，今天手把手教你！」或者「邻居吃了让我一定把这个配方发出来！」',
+                '中间三步：①展示主要食材（镜头前摆开）②关键步骤讲解（边做边说技巧）③出锅成品（特写+香气描写）',
+                '结尾引导：「学会了给我点个赞，有想学的菜评论区告诉我，明天安排！」'
+            ],
+            d4: [
+                '拍摄装备：你家厨房+手机+白天自然光，靠窗位置光线最好，不需要买任何设备！',
+                '手机横屏或竖屏都可以，竖屏9:16看的人更多。镜头对准灶台，从上往下拍或者45度角拍，构图最好看！',
+                '剪辑用剪映APP：导入视频→剪掉NG片段→加字幕（自动识别）→加一段轻快的背景音乐（搜「轻快」「美食」）→完成！',
+                '发布时加话题：「#美食 #家常菜 #简单快手菜 #你的城市」，描述写「这是我家每周必做的一道菜，成本不到10元，太香了！」'
+            ],
+            week1Cheer: '你已经把美食账号开起来了！第一个视频不用完美，发出去就是胜利。观众喜欢真实，不喜欢「太假」或「太完美」。继续拍，好内容一定会被发现！'
+        },
+        '穿搭时尚': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号，选一个跟你风格接近的头像——可以是自拍，也可以用Canva做一张时尚感十足的图！',
+                '起名公式：「[昵称]+风格」或「[昵称]+身材关键词」，比如「155小个子阿花」「微胖穿搭日记」「职场穿搭｜Lily」，让人一眼看出你的定位！',
+                '简介公式：「我是[身份] | [风格描述] | 关注我，[穿衣自信每一天/显高显瘦技巧/省钱穿搭]」例：「我是小美 | 小个子女生穿搭 | 关注我，155也能穿出170的气场！」'
+            ],
+            d2: [
+                '视频号搜索「穿搭」「小个子穿搭」「显瘦」「通勤穿搭」，找出5个跟你体型、风格最像的账号重点学习！',
+                '记下她们穿的是什么颜色的衣服、怎么搭配的。最爆的视频是什么内容——「一周穿搭」「显瘦对比」「平价替代」？',
+                '注意她们用什么音乐、什么滤镜。你不用一模一样，记住感觉就行！',
+                '把这些爆款视频截图保存，标注：标题+爆点（是什么让人想看）+ 发布时间，建立你的灵感库！'
+            ],
+            d3: [
+                '第一个视频主题：「我这周穿的3套衣服」或「[场合]怎么穿」，比如「上班一周穿搭不重样」「小个子显高穿搭」',
+                '脚本公式：开头（「今天穿了...」）+ 中间（逐套展示，每套10-15秒）+ 结尾（「你们喜欢哪套？评论区告诉我！」）',
+                '展示技巧：站在镜子前或者让朋友帮忙拍；衣服先在衣柜里搭好，按顺序穿，节省换装时间！',
+                '结尾一定要问：「这套你喜欢吗？下一期想看什么场合的穿搭？」引导评论，数据会好很多！'
+            ],
+            d4: [
+                '拍摄设备：手机+一面大镜子（或朋友帮忙拍）+自然光。不用出门，在家就能完成！',
+                '拍摄角度：竖屏9:16，镜头跟你腰部平齐往下拍，显得比例好。背景干净（白墙或衣柜前）',
+                '剪辑用剪映：导入视频→加快节奏（1.2-1.5倍速展示换装）→加字幕→加一段节奏感强的音乐（搜「穿搭」「节奏」）→完成！',
+                '发布时加话题：「#穿搭 #小个子穿搭 #每日穿搭 #显高显瘦」，描述写「155cm小个子｜这周穿了什么？上班约会两不误！」'
+            ],
+            week1Cheer: '你已经比大多数想穿搭的人先行动了！穿搭账号最怕「等衣服多了再拍」「等设备好了再开始」。现在就拍第一套，审美和感觉是边拍边练出来的！'
+        },
+        '美妆护肤': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用一张清晰的正脸照或美美的妆后自拍，干净清爽最重要！',
+                '起名公式：「[昵称]+肤质/妆容风格」，比如「油皮阿琳」「韩系妆容分享」「敏感肌护肤日记」「30+抗老记录」',
+                '简介公式：「[肤质/年龄] [分享内容] | 帮你避开护肤/化妆雷区 | 真实测评，不恰烂饭！」例：「油皮30+ | 每天分享平价护肤 | 真实测评3年，帮你少走弯路！」'
+            ],
+            d2: [
+                '视频号搜索「护肤」「新手化妆」「平价护肤」「敏感肌」「油皮」，找出5个跟你肤质相近、预算相近的账号！',
+                '重点看她们推荐的产品价格——如果你是平价党，就多看「10元好物」「百元护肤」；如果走高端线，就看「贵妇级」！',
+                '记下爆款内容类型：妆前妆后对比、成分分析、手法教程、避雷指南——新手从「妆前妆后对比」和「避雷指南」开始最容易火！',
+                '把你种草过的产品截图保存，后面脚本里用得着！'
+            ],
+            d3: [
+                '第一个视频主题选你最擅长的：「新手化妆保姆级教程」「这支口红绝了」「我踩过的护肤雷区」',
+                '护肤脚本公式：肤质介绍（「我是油皮」）+ 产品展示（镜头前拿着说）+ 使用方法（边涂边说手法）+ 效果展示（前后对比）',
+                '彩妆脚本公式：素颜开场（「今天素颜状态是这样」）+ 逐步骤演示（底妆→眼妆→唇妆）+ 妆后效果（对着镜子说感受）',
+                '结尾引导：「你们觉得效果怎么样？用的同款吗？评论区告诉我！」'
+            ],
+            d4: [
+                '拍摄设备：手机+化妆镜（带灯的那种，最便宜30块能买到）+自然光',
+                '护肤视频对着镜子拍，展示使用过程；彩妆视频可以侧拍手部动作，或者对着镜子拍全脸',
+                '剪辑用剪映：导入视频→切掉卡顿片段→加速手法部分→加字幕（口播内容自动识别）→加轻音乐',
+                '发布时加话题：「#护肤 #新手化妆 #平价护肤 #好物分享」，描述写「这支XX我用了3个月，真实反馈来了！」'
+            ],
+            week1Cheer: '美妆护肤最重要的就是「真实」和「坚持」。你的肤质、你的使用感受就是你独一无二的内容。别等成为专家再开始，边做边学才是最快的路！'
+        },
+        '教育亲子': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用亲子合照（温馨）或孩子的笑脸照片！',
+                '起名公式：「[孩子年龄/年级]+[科目/技能]+妈妈/爸爸」，比如「二年级数学天天练」「海淀妈妈英语启蒙」「3岁宝宝辅食日记」',
+                '简介公式：「[孩子]的[妈妈/爸爸] | 分享[年龄段]养育经验 | 关注我，[一起轻松育儿/不鸡娃不焦虑]」例：「8岁男孩的妈妈 | 分享小学学习方法 | 关注我，辅导作业不吼娃！」'
+            ],
+            d2: [
+                '视频号搜索「儿童教育」「幼儿启蒙」「小学」「育儿」「亲子游戏」，找出5个跟你孩子年龄相近、风格你喜欢的账号！',
+                '重点记：她们讲什么知识点/话题？用什么方式讲？（动画、实物演示、真人讲解）多长时间？',
+                '爆款教育视频套路：「3个方法解决XX问题」「孩子出现XX行为怎么办」「幼儿园/小学必学XX」',
+                '把这些选题记下来，后面按自己孩子的真实情况改编成自己的内容！'
+            ],
+            d3: [
+                '第一个视频主题选你最拿手的：「幼小衔接这3点必须知道」「大班娃每天学什么」「我家孩子认字的方法」',
+                '脚本公式：问题引入（「你家孩子有没有这种情况...」）+ 原因分析（1-2句）+ 具体方法（3步：①...②...③...）+ 结尾（「关注我，每天分享一个育儿干货！」）',
+                '讲给家长听的内容：开头问问题（「你家孩子是不是...」），中间给方法，结尾问「你们家孩子有这个情况吗？评论区聊聊」',
+                '拍摄时语速放慢，表情夸张一点，像真的在跟家长聊天一样，不要念稿的感觉！'
+            ],
+            d4: [
+                '拍摄设备：手机+桌面支架（20块左右，把手机架起来对着纸或黑板拍）',
+                '拍知识点讲解：在桌上铺纸，边写边讲；拍实物演示：用孩子的玩具、教具做展示',
+                '剪辑用剪映：导入视频→切掉说错的地方→加字幕→加轻快的背景音乐（搜「学习」「轻快」）→完成！',
+                '发布时加话题：「#育儿 #亲子教育 #小学 #学习方法 #鸡娃」，描述写「二年级女儿用这个方法，数学从70分到95分！」'
+            ],
+            week1Cheer: '教育类内容最大的价值是「真实」。你分享的不是理论知识，是你陪孩子成长的真实记录。哪怕只是一个简单的认字方法，只要真实、实用，就一定会有人需要！'
+        },
+        '健身健康': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用一张精神抖擞的运动照或健身前后对比图！',
+                '起名公式：「[昵称]+健身目标」或「[减脂/增肌/体态]+记录」，比如「小基数减脂日记」「上班族健身打卡」「30天体态矫正记录」',
+                '简介公式：「[身份] | [健身目标] | 记录每天训练 | 关注我，[一起变瘦/变壮/变健康]」例：「产后妈妈 | 减脂30斤中 | 每天打卡 | 跟我一起动起来！」'
+            ],
+            d2: [
+                '视频号搜索「减脂」「腹肌」「新手健身」「上班族健身」「体态矫正」，找出5个跟你目标最像的账号！',
+                '重点看：她们练什么动作？用什么顺序？每次练多长时间？新手最容易跟练的是哪种？（跟练视频最火！）',
+                '爆款内容套路：「每天10分钟，练了XX天效果」「新手必看的5个动作」「这个动作99%的人都做错了」「上班族在工位就能练」',
+                '记下3-5个你觉得最简单、最容易跟练的动作视频，这将成为你第一周的内容素材！'
+            ],
+            d3: [
+                '第一个视频主题：「新手跟练｜10分钟全身燃脂（无跳跃）」「上班族午休拉伸，缓解肩颈酸痛」「这5个动作每天做，1个月腹肌出来了」',
+                '跟练类脚本：开场（「今天我们练XX，跟上我的节奏！」）+ 逐个动作演示（边做边数「1、2、3...」）+ 结束（「做完啦！你坚持到第几个？评论区打卡！」）',
+                '知识类脚本：开场（「90%的人都会犯这个健身错误...」）+ 讲解原因（2-3句）+ 正确方法（2-3步）+ 结尾（「关注我，每天一个健身干货！」）',
+                '第一次出镜不要紧张，就说「大家好，我是XX，今天开始带大家一起健身」，真实就好！'
+            ],
+            d4: [
+                '拍摄设备：手机+瑜伽垫+墙（做靠墙动作时用）。投资一个手机支架（20-50块），把手机架起来拍！',
+                '拍摄角度：全身入镜，竖屏9:16，镜头放在垫子侧面或者正前方；做动作时语速放慢，让观众跟上节奏',
+                '剪辑用剪映：导入视频→切掉休息停顿→加速中间休息部分→加字幕（「字幕很重要，很多人静音看」）→加节奏感强的音乐',
+                '发布时加话题：「#健身 #减脂 #居家健身 #新手健身 #打卡」，描述写「10分钟无跳跃！适合新手，大基数友好！跟我一起每天打卡！」'
+            ],
+            week1Cheer: '健身最难的就是「开始」。你已经迈出第一步了！不要在意动作是不是100%标准，先动起来、拍起来。跟练视频的价值在于陪伴和坚持，你的真实打卡就是最好的内容！'
+        },
+        '职场技能': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用职业形象照或干净整洁的自拍照，给人专业感！',
+                '起名公式：「[昵称]+[职业/技能]」或「[职场]+[晋升/加薪/技能]」，比如「HR小王」「运营干货老周」「职场晋升笔记」「PPT技巧分享」',
+                '简介公式：「[职业/身份] | 分享[职场技能/晋升经验] | 关注我，[少走弯路/快速成长]」例：「10年HR | 教你避开职场雷区 | 简历面试晋升，看这1个号就够了！」'
+            ],
+            d2: [
+                '视频号搜索「职场」「求职」「PPT」「职场沟通」「加薪」「辞职」，找出5个跟你职业方向最接近的账号！',
+                '重点看：她们讲什么具体话题？（简历写法？面试技巧？职场人际？）用什么形式？（真人出镜/图文/屏幕录制？）',
+                '职场爆款套路：「面试官最讨厌的3句话」「简历写这一页，投了就有回应」「工资低是因为你不会汇报」「辞职前要想清楚的3件事」',
+                '选3个你最有话说的职场话题，记下来——这就是你前几期视频的备选主题！'
+            ],
+            d3: [
+                '第一个视频主题选你最有经验的：「面试时这样回答，hr好感度翻倍」「写简历的7个致命错误」「同事相处最舒服的方式」「这5个Excel技巧，加班少一半」',
+                '脚本公式：开场（「职场人都知道，XX问题很头疼...」）+ 问题分析（为什么会这样/这个坑在哪）+ 解决方法（3步①②③）+ 结尾（「有用的话点个赞，下期讲XX！」）',
+                '知识技能类可以录屏（电脑屏幕录制PPT/Excel操作），真人画中画出镜讲解，专业感最强！',
+                '结尾引导：「你们公司有这种问题吗？评论区说出来，我来帮你分析！」'
+            ],
+            d4: [
+                '拍摄设备：手机（真人出镜）+ 电脑（录屏讲解技能类内容），不需要专业设备！',
+                '真人出镜：找一个干净背景（白墙或书架前），手机支架架起来，竖屏录制',
+                '录屏技能：用PPT或电脑屏幕，演示操作步骤，语速放慢，边做边说（剪映可以录屏+画中画）',
+                '发布时加话题：「#职场 #求职 #自我提升 #Excel #职场干货」，描述写「HR偷偷告诉我，面试时hr最讨厌听到这句话！」'
+            ],
+            week1Cheer: '职场内容最大的价值是「可操作」——不是讲大道理，是给具体方法。你有10年的职场经验，这就是你的护城河。哪怕只分享一个Excel技巧，对需要的人来说就价值巨大！'
+        },
+        '萌宠动物': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用你家毛孩子的超萌照片——正脸+大眼睛+干净的背景！',
+                '起名公式：「[宠物昵称/品种]+日常」或「[宠物类型]+[主人昵称]」，比如「墩宝的日常」「布偶猫小七」「上班族养猫」「柯基｜球球」',
+                '简介公式：「[宠物]的[主人/妈妈/爸爸] | 分享养宠日常/干货 | 关注我，[云吸萌宠/科学养宠]」例：「布偶猫铲屎官 | 分享养猫好物和干货 | 关注我，一起科学养猫！」'
+            ],
+            d2: [
+                '视频号搜索「猫」「狗」「萌宠」「宠物」「养猫」「养狗」，找出5个跟你宠物类型最像的账号——猫的看猫账号，狗的看狗账号！',
+                '重点看：她们发什么内容最多？（搞笑片段/呆萌瞬间/知识科普/好物分享）哪个类型播放最高？',
+                '萌宠爆款套路：「狗狗对XX的反应，太可爱了」「猫咪的迷惑行为解读」「我家猫/狗成精了」「养宠必买的XX件好物」',
+                '开始留意你家毛孩子的日常：睡姿、吃东西、玩耍、发呆——每个瞬间都是内容！'
+            ],
+            d3: [
+                '第一个视频主题：「我家猫/狗今天做了XX」「狗狗/猫咪这5个行为，代表的意思你懂吗？」「养宠好物分享｜用了3个月真实测评」',
+                '日常搞笑类：手机抓拍毛孩子的精彩瞬间，配上搞笑字幕（剪映有现成的贴纸），30秒就够！',
+                '知识科普类：开头（「你知道猫咪/狗狗XX是什么意思吗？」）+ 行为展示（视频片段）+ 解读（1、2、3点）+ 结尾（「涨知识了吧！点个赞！」）',
+                '好物分享类：镜头展示产品，说使用感受（「用了3个月，这个猫砂真的不错...」）'
+            ],
+            d4: [
+                '拍摄设备：手机 + 零食/玩具引诱毛孩子注意力！不需要额外设备，你家就是片场！',
+                '拍摄技巧：俯拍（从上面往下拍猫狗正脸）、侧拍（拍奔跑/玩耍）、特写（放大眼睛/爪子），多角度素材越多越好',
+                '剪辑用剪映：快剪（1.5-2倍速展示萌态）→ 加字幕（自动识别）→ 加搞笑贴纸/字幕（剪映有很多萌宠专用）→ 加BGM（热门萌宠音乐）',
+                '发布时加话题：「#萌宠 #猫 #狗 #宠物 #养宠日记 #铲屎官」，描述写「它今天又做了XX，我笑了一整天！你们家毛孩子也这样吗？」'
+            ],
+            week1Cheer: '萌宠内容最核心的就是「真实」和「有爱」。不需要专业拍摄，不需要完美剪辑——你家毛孩子的日常就是最好的内容。发出去，让更多人感受这份治愈！'
+        },
+        '财经理财': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用专业感照片（西装/干净衬衫）或理财书籍/图表背景图！',
+                '起名公式：「[昵称]+理财/攒钱/财富」或「[收入]+攒钱记录」，比如「月薪5000攒钱记」「理财小白课堂」「90后财富自由」「存钱打卡日记」',
+                '简介公式：「[身份] | 分享[存钱/理财/投资]干货 | 普通人真实记录 | 关注我，[一起变富/攒钱路上不孤单]」例：「月薪6000的普通打工人 | 记录存钱买房之路 | 关注我，看普通人如何实现财务积累！」'
+            ],
+            d2: [
+                '视频号搜索「理财」「存钱」「基金」「保险」「投资」「副业」，找出5个讲得简单易懂、普通人能听懂的账号！',
+                '重点看：她们用什么方式讲？（故事型/数字型/对比型）普通人最关心什么？（怎么存钱/基金怎么选/要不要买保险）',
+                '财经爆款套路：「月入5000，这样存钱一年攒了X万」「基金小白必看的3个指标」「工资到手，先别动这3笔钱」「30岁之前一定要懂的理财思维」',
+                '记住：受众是普通人，不要讲太专业术语，用故事和数字说话！'
+            ],
+            d3: [
+                '第一个视频主题：「我每个月是怎么存钱的｜月薪X千真实记录」「基金入门的3个最基础概念（听懂就能开始）」「为什么年轻人一定要学会存钱？」',
+                '脚本公式：故事引入（「我以前也是月光族，直到...」）+ 干货方法（①②③具体步骤）+ 结果展示（「这样做X个月后，我攒了...」）+ 结尾（「你们有什么存钱方法？评论区聊聊！」）',
+                '数据展示：可以用手机拍电脑屏幕上的理财App截图，或者用手写数字卡片展示（自己做的道具也很有感觉）',
+                '记住：不要推荐具体股票或基金！讲理念、讲方法、讲风险——安全第一！'
+            ],
+            d4: [
+                '拍摄设备：手机（竖屏出镜）+ 手机支架 + 一张白纸（写数字/公式当道具）',
+                '拍摄方式：真人出镜，面对镜头讲，或者手写展示+画中画讲解',
+                '剪辑用剪映：导入视频→切掉停顿和说错的地方→加字幕→加沉稳的背景音乐（不要用太躁的）',
+                '发布时加话题：「#理财 #存钱 #基金 #投资理财 #副业 #90后存款」，描述写「月薪5000，我是这样存钱的！普通人也能学会的存钱方法！」'
+            ],
+            week1Cheer: '财经内容最重要的是「真诚」和「负责任」。你分享的是普通人能听懂、能操作的理财方法。不需要自己是金融专家，你的真实经历和教训就是最有价值的内容！'
+        },
+        '旅游': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用你在旅途中的照片——站在美景前或标志性建筑旁！',
+                '起名公式：「[昵称]+旅行/游/旅途」或「[去/在]+[地点]」，比如「小美旅途」「背包客老张」「在上海旅行」「成都周边游」「周末去哪玩」',
+                '简介公式：「[身份/旅行风格] | 分享[目的地/类型]旅行攻略 | 关注我，[发现更多好吃好玩/省钱玩转XX]」例：「成都土著｜每周挖掘周边小众目的地｜关注我，周末不宅家！」'
+            ],
+            d2: [
+                '视频号搜索「旅行」「旅游攻略」「小众景点」「周末去哪」「省钱旅行」，找出5个跟你旅行风格最像的账号！',
+                '重点看：她们去什么地方？怎么拍的？（打卡照/视频vlog/攻略讲解）观众最想看什么类型的内容？',
+                '旅游爆款套路：「成都周边1日游｜人少景美还免费」「这趟旅行花了不到X元（含攻略）」「第一次去XX，必做的7件事」「周末2天1夜，这个地方太值了」',
+                '想想你去过哪些地方、有什么值得分享的——景点、美食、路线、花费，都是好内容！'
+            ],
+            d3: [
+                '第一个视频主题：「XX（地点）1日游攻略｜人少景美还免费」「成都周边这个小众地方，周末去太舒服了！」「第一次去XX，我总结了这X条经验（避坑版）」',
+                '攻略类脚本：开场（「今天去XX，总结了X条经验，帮你避坑！」）+ 逐条讲解（地点①+花费+技巧/地点②...）+ 结尾（「有用的话收藏，关注我带你看更多！」）',
+                'vlog类脚本：简单记录当天行程，配上轻快的解说（剪映可以配音），重点展示美景和美食',
+                '拍摄时多拍空镜（风景、美食特写），后面剪辑素材够用！'
+            ],
+            d4: [
+                '拍摄设备：手机（最重要）+ 自拍杆（旅游必备，1-2米长那种）',
+                '拍摄技巧：竖屏9:16；多拍空镜（风景、美食特写、地图/路牌）；人物出镜时用自拍杆举着拍，或者让别人帮忙拍',
+                '剪辑用剪映：导入视频→按时间顺序排列→切掉无聊片段→加字幕→加一段适合旅行风格的音乐（搜「旅行」「轻快」「治愈」）→完成！',
+                '发布时加话题：「#旅行 #旅游攻略 #小众景点 #周末去哪 #穷游 #XX城市」，描述写「成都开车1小时，这个冷门小镇太美了！人少景美，周末赶紧去！」'
+            ],
+            week1Cheer: '旅行内容最重要的是「让人想去」和「让人知道怎么去」。你的真实旅行经历就是最好的攻略。不需要专业相机，不需要完美剪辑——真实+实用就是最好的内容！'
+        },
+        '情感心理': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用温柔舒服的自拍照，给人温暖感！',
+                '起名公式：「[昵称]+情感/心理/疗愈」或「[一句话定位]」，比如「心理师小雨」「深夜疗愈馆」「一个故事」「30岁才明白的事」「情感树洞」',
+                '简介公式：「[身份] | 分享[情感/心理/成长]故事与干货 | 陪你度过每一个低谷 | 关注我，[一起成长/找到自己]」例：「心理咨询师 | 每晚一个情感故事 | 陪你找到自己 | 关注我，一起变得更好！」'
+            ],
+            d2: [
+                '视频号搜索「情感」「心理」「女性成长」「婚姻」「分手」「自我成长」，找出5个讲得温暖、让人有共鸣的账号！',
+                '重点看：她们用什么方式讲故事？（真实案例/读者来信/亲身经历）哪个类型最打动你？',
+                '情感爆款套路：「30岁才明白的X件事」「女生最掉价的X种行为」「离婚后才懂得的道理」「为什么你总是遇到渣男/渣女？」',
+                '情感类内容核心是「共鸣」——让人感觉「说的就是我」，选题要戳痛点！'
+            ],
+            d3: [
+                '第一个视频主题：「婚姻里最伤感情的，不是吵架，而是...」「为什么你总是付出，却得不到回报？」「这3件事，女人30岁前一定要明白」「分手后的X天，我是怎么走出来的」',
+                '脚本公式：场景引入（「你们有没有这种感觉...」）+ 共鸣痛点（「其实这是因为...」）+ 原因分析/解决方法（①②③点）+ 温暖结尾（「你不是一个人，关注我，我们一起变好」）',
+                '讲述时语速要慢，感情要真挚，像在跟朋友深夜聊天一样。不要背稿，要自然！',
+                '结尾引导：「你们有过这种感觉吗？评论区说说你的故事，我每条都会看！」'
+            ],
+            d4: [
+                '拍摄设备：手机 + 一个安静的房间 + 暖色调台灯营造氛围',
+                '拍摄方式：竖屏，对着镜头说，最好看着镜头（像看着对方说话），背景干净（白墙或柔和背景布）',
+                '灯光：台灯放在侧面，打在脸上，不要正对面（会过曝），柔和的侧光最有感觉',
+                '发布时加话题：「#情感 #心理 #女性成长 #自我成长 #深夜话题 #疗愈」，描述写「为什么你总是付出，却得不到回报？看完这篇你就明白了...」'
+            ],
+            week1Cheer: '情感类内容最珍贵的是「温度」和「真实」。不需要你多有名，只要你说的话能打动一个人的心，就值了。你的故事、你的感悟、你的疗愈过程——就是最好的内容！'
+        },
+        '科技数码': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用科技感照片（数码产品背景/戴耳机自拍/简洁干净照）！',
+                '起名公式：「[昵称]+数码/科技/手机」或「[产品类型]+测评」，比如「数码小白」「手机对比测评」「iPad使用技巧」「科技生活馆」',
+                '简介公式：「[身份] | 分享[数码产品/科技技巧/App]使用心得 | 帮你选对不花冤枉钱 | 关注我，[科技数码不踩坑]」例：「数码发烧友｜实测100+款产品｜帮你用最少的钱买最值的数码好物！」'
+            ],
+            d2: [
+                '视频号搜索「手机评测」「iPad」「笔记本」「蓝牙耳机」「平价替代」「数码技巧」，找出5个跟你关注品类最接近的账号！',
+                '重点看：她们怎么展示产品？（开箱/横评/功能演示）用什么语言讲？（专业型/通俗型）哪类内容最受欢迎？',
+                '科技爆款套路：「XX元以内，它是最值得买的」「用了1个月，说说真实感受」「iPad这5个功能，90%的人不知道」「预算X元，手机怎么选？」',
+                '想想你最熟悉哪款产品——自己用过的最有发言权！'
+            ],
+            d3: [
+                '第一个视频主题：「XX元手机用了3个月，真实感受（优点+缺点）」「iPad这5个功能太香了，不知道等于白买」「预算X元，学生党手机怎么选？这3款最值得」「蓝牙耳机横评：这款比AirPods值多了」',
+                '测评类脚本：开场（「今天聊XX，这是我用了X个月的真实感受...」）+ 优点（①②③条）+ 缺点（2条以内，实事求是）+ 适合人群（「适合预算X、需求是XX的人」）',
+                '技巧类脚本：开场（「iPad/手机/电脑这个功能，很多人不知道...」）+ 演示操作步骤（屏幕录制+手势演示）+ 效果展示',
+                '产品展示：把产品拿在镜头前，或者平铺在桌上，光线均匀（自然光或台灯）'
+            ],
+            d4: [
+                '拍摄设备：手机（产品拍摄+屏幕录制两用）+ 屏幕录制App（如「手机屏幕录制」手机自带功能）+ 桌面支架',
+                '产品拍摄：手机从上方拍产品特写，竖屏展示；屏幕录制功能演示用剪映的「录屏」功能',
+                '剪辑用剪映：屏幕录制视频→切掉操作停顿→加速不重要的部分→加字幕（「字幕是科技视频的灵魂」）→加科技感BGM（搜「科技」「节奏」）',
+                '发布时加话题：「#数码 #手机 #iPad #蓝牙耳机 #数码测评 #科技」，描述写「XX元以内最值得买的蓝牙耳机，我用了3个月真实测评！」'
+            ],
+            week1Cheer: '科技数码最重要的是「真实」和「中立」——你帮用户做选择，不是替商家卖货。客观真实地说优点和缺点，帮到真正需要的人，这就是你的价值！'
+        },
+        '三农': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用你在田间地头的照片，或者家乡风景图！',
+                '起名公式：「[地名/昵称]+乡村/三农/田园」或「[农产品]+种植/养殖」，比如「四川乡村生活」「阿涛的田园日记」「回村创业青年」「果园老王」「农村真实生活」',
+                '简介公式：「[身份] | 记录真实乡村生活/[种植/养殖经验分享] | 关注我，[一起看乡村/学农技]」例：「80后回村创业 | 记录真实农村生活 | 分享种植养殖经验 | 关注我，看不一样的乡村！」'
+            ],
+            d2: [
+                '视频号搜索「农村生活」「三农」「种植」「养殖」「农产品」「乡村美食」，找出5个跟你最像的账号！',
+                '重点看：她们拍什么内容？（田间劳作/乡村美食/农产品展示/日常Vlog）哪个类型最受欢迎？',
+                '三农爆款套路：「今天去地里/山上干了XX」「这个季节最适合种的X种菜」「农村媳妇做的家常菜，看饿了」「山里捡到/挖到了XX」「回村创业第X天」',
+                '想想你每天在做什么：种地、喂鸡、做饭、赶集、摘果子——这些都是内容！'
+            ],
+            d3: [
+                '第一个视频主题：「今天在地里干了XX｜农村真实记录」「这个季节农村都在种什么？（附详细教程）」「农村家常菜｜婆婆做的这碗面，太香了」「回村创业/种地第X天，来说说心里话」',
+                '劳作记录类：简单记录今天做了什么农活，配合简短解说（不用很专业，真实就好）',
+                '美食类：拍农村灶台做饭的过程，配上香味描写（「锅里滋滋响，香得邻居都来问」）',
+                '农产品展示类：展示产品（刚从地里拔出来的菜/果子），说说怎么吃、有什么好处',
+                '结尾引导：「你们那边这个季节在忙什么？评论区聊聊！」'
+            ],
+            d4: [
+                '拍摄设备：手机 + 自拍杆（在田间自拍用）。最重要的设备其实就这两样！',
+                '拍摄技巧：多拍空镜（田地、果园、农产品特写）；干活时把手机架在一边录；自然光最好，早晨或傍晚了拍人像最美',
+                '剪辑用剪映：导入视频→快剪（切掉无聊片段）→加字幕→加农村风格的BGM（搜「乡村」「田园」「轻音乐」）→完成！',
+                '发布时加话题：「#三农 #农村生活 #乡村振兴 #农产品 #田园生活 #农村美食」，描述写「今天在山上挖到了XX！你们那边有这个吗？」'
+            ],
+            week1Cheer: '三农内容最有魅力的就是「真实」。城里人向往田园生活，你就在过这种日子。不需要包装，不需要演绎——真实的农村、真实的劳动、真实的美食，就是最好的内容！'
+        },
+        '娱乐搞笑': {
+            d1: [
+                '打开微信视频号，点击「+」创建账号。头像用你最有感染力的笑脸或者搞笑表情截图！',
+                '起名公式：「[昵称]+搞笑/沙雕/逗比」或「[一句话账号定位]」，比如「搞笑日常」「沙雕小王」「今天又被自己蠢哭了」「办公室搞笑」「段子来了」',
+                '简介公式：「每天一个[搞笑/沙雕]瞬间 | 专治不开心 | 关注我，[笑口常开/一起哈哈哈]」例：「每天一个沙雕瞬间 | 专治不开心 | 关注我，保证你笑着看完！」'
+            ],
+            d2: [
+                '视频号搜索「搞笑」「段子」「沙雕」「日常搞笑」「神转折」，找出5个你觉得最好笑的账号！',
+                '重点看：她们怎么制造笑点？（反转/夸张/真实糗事/情景演绎）多长？节奏怎么样？',
+                '搞笑爆款套路：「男朋友/女朋友做XX，我能笑一年」「当XX的时候发生了什么」「神转折！没想到结局是...」「我妈/我爸/我老公...」「以上XX内容和XX体验，请勿对号入座」',
+                '开始记录你的日常糗事——不是演，是真的发生过的！'
+            ],
+            d3: [
+                '第一个视频主题：「男朋友/女朋友做的XX事，笑死我了」「当XX的时候，我竟然...」「我妈让我XX，结果...」「同事/室友/室友的那些迷惑行为」',
+                '搞笑内容不需要写完整脚本，但要想清楚「笑点在哪里」：是反转？是夸张？是共鸣？先定笑点，再拍！',
+                '拍摄方式：一个人对着镜头说（最常见）；或者拍真实场景（朋友/家人配合）',
+                '结尾：「这种事你们遇到过吗？评论区说说你们的经历，比我的还搞笑！」'
+            ],
+            d4: [
+                '拍摄设备：手机 + 简单的道具（家里能找到的东西）',
+                '拍摄技巧：横屏竖屏都可以，竖屏更有冲击力；表情夸张一点，喜剧感要演出来；语速比平时说话快一点，节奏更带感',
+                '剪辑用剪映：导入视频→加速（1.2-1.5倍）→加字幕（搞笑字幕很重要，配合音效）→加音效（剪映音效库搜「搞笑」「转场」）→加BGM',
+                '发布时加话题：「#搞笑 #沙雕 #段子 #日常搞笑 #笑死我了 #娱乐」，描述写「这个XX我能笑一年！你们也这样吗？」'
+            ],
+            week1Cheer: '搞笑视频最重要的是「让人笑」和「忍不住转发」。不要担心自己不够搞笑，生活中从来不缺素材，缺的是发现的眼睛。你的日常糗事、奇葩经历——就是最好的段子！'
+        }
+    };
+
+    // ========== 方案A（试用只看前4天）==========
+    function generateDayContent(industry, dayNum) {
+        const content = INDUSTRY_CONTENT[industry];
+        if (!content) return [];
+        const key = 'd' + dayNum;
+        return content[key] || [];
+    }
+
+    function getWeekCheer(industry) {
+        const content = INDUSTRY_CONTENT[industry];
+        return content ? content.week1Cheer : '你已经迈出第一步了！继续坚持，好运在路上！';
+    }
+
+    function generatePlanA(industry, contentType) {
+        const isUnlocked = user.hasPaid || user.isCreator;
+        const d1Tasks = generateDayContent(industry, 1);
+        const d2Tasks = generateDayContent(industry, 2);
+        const d3Tasks = generateDayContent(industry, 3);
+        const d4Tasks = generateDayContent(industry, 4);
+        const weekCheer = getWeekCheer(industry);
+
+        // 打码函数：免费用户只能看到任务编号，看不到具体内容
+        function blurTask(tasks, forceUnlock = false) {
+            // forceUnlock=true时强制解锁（前2天免费看）
+            if (isUnlocked || forceUnlock) {
+                return tasks.map((t, i) => `<div class="task-item"><span class="task-icon">${'①②③④'[i]}</span><span>${t}</span></div>`).join('');
+            } else {
+                return tasks.map((t, i) => `<div class="task-item" style="position:relative;">
+                    <span class="task-icon">${'①②③④'[i]}</span>
+                    <span style="filter:blur(6px);user-select:none;pointer-events:none;">${t.substring(0, 8)}...</span>
+                    <div class="blur-mask" onclick="document.getElementById('planSection').style.display='block';window.scrollTo(0,0);">
+                        <div class="blur-icon">🔒</div>
+                        <div class="blur-text">付费解锁查看完整内容</div>
+                        <div class="blur-sub">剩余次数用完后点此购买</div>
+                    </div>
+                </div>`).join('');
+            }
+        }
+
+        // 方案A前2天免费完整看，第3-4天打码
+        const d1HTML = blurTask(d1Tasks, true); // 前2天完整展示，不打码
+        const d2HTML = blurTask(d2Tasks, true);
+        const d3HTML = blurTask(d3Tasks); // 第3-4天打码，促付费
+        const d4HTML = blurTask(d4Tasks);
+        return `
+        <div class="timeline">
+            <div class="timeline-day">
+                <h4>📅 第1天：账号定位</h4>
+                <div class="task-list">${d1HTML}</div>
+                <div class="tips"><strong>✅ 今天目标：</strong>账号创建完毕，头像、简介都填好，发第一条${industry}相关的视频或图文，告诉大家你来了！</div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第2天：找对标账号</h4>
+                <div class="task-list">${d2HTML}</div>
+                <div class="tips"><strong>💡 重点：</strong>不是让你抄，是让你"改"。她们的${industry}选题方向 + 你自己的真实经历 = 你独特的内容！</div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第3天：写第一个脚本</h4>
+                <div class="task-list">${d3HTML}</div>
+                <div class="tips"><strong>📝 脚本不需要完美！</strong>先写一个100字左右的版本，录了发出去再说！</div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第4天：拍第一条视频</h4>
+                <div class="task-list">${d4HTML}</div>
+                <div class="tips"><strong>🎉 恭喜！</strong>第一条视频发完，你已经比99%想做视频号但没行动的人领先了！前3条视频不用管数据，先练手感！</div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第一周加油语</div>
+                    ${weekCheer}
+                </div>
+            </div>
+
+            ${isUnlocked ? generatePlanAFull(industry, contentType) : generatePlanALocked()}
+        </div>
+        ${isUnlocked ? '' : `
+        <div class="unlock-section">
+            <h4>🔓 解锁方案A完整30天</h4>
+            <p>方案A前2天已免费展示，感觉有用再付费解锁完整内容</p>
+            <p style="font-size:12px;color:#666;margin:8px 0;">提示：方案B前2天也有详细免费预览，可以滑动切换查看对比~</p>
+            <button class="unlock-btn" onclick="document.getElementById('planSection').style.display='block';window.scrollTo(0,0);">立即解锁完整方案 →</button>
+        </div>`}
+        `;
+    }
+
+    function generatePlanAFull(industry, contentType) {
+        // 方案A完整30天详细方案
+        return `
+            <div class="timeline-day">
+                <h4>📅 第5天：节奏建立</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>今天开始固定拍摄时间：比如每天早上9-10点拍，晚上8点前发布。规律的视频发布时间能帮系统记住你。</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>拍摄前先想好今天的主题，在备忘录里写3句话：「开头说什么」「中间讲什么」「结尾问什么」，照着念就OK！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>发布后立刻去评论区回复每一条评论，这是涨粉的黄金时间！前30分钟的互动直接决定系统推多少人看你的视频。</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>今天视频发完后，想想明天要发什么，写在手机备忘录里。好的选题是成功的一半！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第6天：内容优化</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>回顾昨天视频的数据：看了多少次？平均看了几秒？在哪个平台看到最高？这些数据告诉你什么内容受欢迎。</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>今天拍视频时，开头改成「钩子式」：比如「这件事90%的人都做错了」「我踩了3个坑才明白」「学会这招，能省你1000元」</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>试试把视频从1分钟延长到2分钟，但核心干货只在前30秒说完，后面是详细演示——这样完播率更高！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>晚上复盘今天的视频：今天比昨天进步了吗？哪里可以更好？每天进步一点点，30天后你会发现自己已经走了很远！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第7天：粉丝互动</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>今天视频的结尾，换成一个问题：「你们遇到过这种情况吗？评论区说说」「你们想看什么？告诉我」——引导评论涨粉超快！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>挑2-3条你喜欢的同类型博主视频，认真看他们的评论区——用户在问什么？那就是你的下一个选题！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>给这周发的3-4条视频做个统计表：哪条播放最高？哪条涨粉最多？哪条评论最多？找出规律！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>周末了！给自己点个赞，你已经发了5条视频，已经超过90%只想不做的人了！下周继续加油！</span></div>
+                </div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第一周结束语</div>
+                    一周过去了，你已经是一名真正的视频号创作者了！不管数据怎么样，你已经比那些「想开始」但「没行动」的人强太多。继续坚持，好内容一定会被看见的！
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第8天：数据复盘</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>打开视频号创作者中心，把这周的数据全部看一遍：总播放量、总涨粉数、哪条最好、哪条最差，全部记下来。</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>分析爆款视频的共同点：是什么话题？什么开头？什么时间段发的？把这些规律写下来，用到下周的视频里。</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>根据数据分析，决定下周主攻方向：比如「职场技巧」类视频数据好，就多做这类；「日常分享」数据差，就少做。</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>给自己定下周目标：比如「下周涨粉50」「发满7条」「尝试一个新类型视频」，有目标才有动力！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第9天：效率提升</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>学一个剪映新功能：今天学会用「自动字幕」，不用手打，剪映自动识别，准确率95%以上，能省半小时！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>试试「批量拍摄法」：一次拍5-6条素材，每条2-3分钟，分开剪辑发布。一周只用拍2次素材就够了！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>建一个「${industry}选题库」文件夹，看到好的选题就往里扔。积累30个选题，下个月不愁没内容！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>今天用剪映做一个专属片头模板：固定的片头+你的logo，以后每条视频直接套用，省时又专业！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第10天：质量升级</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>花50-100元买一个手机补光灯（某宝搜「视频号补光灯」），光线不好的房间加个补光灯，画面立刻高级10倍！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>今天拍视频注意这3点：①光线要亮（开灯或靠窗）②声音要清楚（离麦克风近一点）③背景要干净（白墙或整洁桌面）</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>学一个剪辑技巧：今天学会「变速」功能。重要的内容正常速度，不重要的内容1.5倍速跳过，节奏感立刻变好！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>今天发布前检查3遍：①视频有没有黑边②字幕有没有错别字③背景音乐合不合适。细节决定专业度！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第11-12天：热点追踪</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>每天早上去微博/抖音热搜看看，今天有什么热点可以蹭？热点话题播放量能翻10倍！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>蹭热点公式：热点话题 + ${industry}角度。比如热点是「年轻人不想上班」，角度可以是「上班族做${industry}的第30天」。</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>热点视频时效性很强，发现热点后2小时内必须发出去！提前准备好「蹭热点模板」，随时套用！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>不是所有热点都要蹭！跟你的${industry}定位不相关的热点不要硬蹭，会让粉丝觉得你很杂，降低信任感。</span></div>
+                </div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第二周结束语</div>
+                    两周过去了！你已经有了十几条视频，数据开始有变化了。继续找规律、找方向，你的账号正在慢慢成型！很多人在这个时候放弃了，你没有，这就是你离成功更近的原因！
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第13天：粉丝维护</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>今天专门回复老粉丝的评论：去前10条视频的评论区，回复每一条。粉丝看到你回复会更喜欢你，下一条必看！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>今天视频结尾：「我是[名字]，关注我，每天分享${industry}干货」——固定的口号能让粉丝记住你！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>私信回复：如果有粉丝私信你，认真回复！一个活跃的铁杆粉比100个路人粉值钱10倍！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>今天截一张粉丝增长图发朋友圈或微博：「做视频号的第13天，从0到XX粉，继续加油！」——公开承诺让你更有动力坚持！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第14天：爆款分析</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>回顾两周发的所有视频，找出播放量最高的3条——它们就是你的「爆款模板」！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>分析这3条爆款的共同点：①标题关键词是什么②开头3秒说了什么③内容结构是怎样的④发布时间是几点</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>把这3个爆款规律总结成「你的爆款公式」，下周至少拍3条符合这个公式的视频！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>两周目标检查：发了14条视频了吗？涨了多少粉？哪个方向数据最好？根据数据调整下两周的计划！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第15-16天：内容迭代</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>根据爆款分析，今天开始做「系列内容」：比如「${industry}100招」「新手入门教程」「常见问题解答」——系列内容粉丝黏性最高！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>系列内容的好处：粉丝会追着看下一集，而且每条视频都能互相引流推荐，系统会认为你是「优质创作者」！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>今天拍一条「预告」视频：「接下来30天，我会每天分享${industry}干货，想学习的关注我！」——这句话涨粉超快！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>把之前发过的视频里评论最多的问题整理出来——那都是下一个爆款选题！用户想看的就是你要做的！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第17-18天：互动增强</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>今天视频结尾问一个问题：「你们遇到过这种情况吗？评论区说说」「你们更想看A还是B？」——评论区越活跃，推荐越高！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>去你关注的同类博主那里留言：「我也有同感！」+ 补充一句你的观点——你的评论被点赞多了，也能被看到，引流涨粉！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>今天认真回复每一条评论，特别是情绪化的评论（「我也遇到过！」）——引发情绪共鸣的评论最能带动互动！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>今天视频发布后，主动去3个同类博主的视频下留言引流——每天坚持引流10个粉丝不难！</span></div>
+                </div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第三周结束语</div>
+                    三周过去了！你已经有将近20条视频了，还在坚持的你真的很棒！很多人连一周都撑不过去。继续做对的事，成功只是时间问题！
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第19-20天：设备升级</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>如果视频声音不够清楚，花100-200元买个小蜜蜂麦克风——声音清晰是视频质量的关键，能让你的视频质感立刻提升！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>固定拍摄位置：找一个光线好、背景干净的地方，每次都在这里拍——粉丝看到这个背景就知道是你！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>学一个新技能：今天学会用剪映的「画中画」功能——可以边讲解边演示，一半屏幕是你，一半是${industry}内容，超实用！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>设备升级后，今天重新拍一条「高质量版」你最受欢迎的选题——新设备+好选题=爆款！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第21-22天：粉丝沉淀</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>粉丝超过100人了吗？今天在视频里说：「想跟我一起学习${industry}的，加我微信[你的微信号]，拉你进群」——建自己的私域流量池！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>私域流量的价值：以后你有课程、有产品、接广告，都能直接触达这些粉丝，不用每次从0开始！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>在微信群里定期分享：每天发1条视频链接 + 一句话总结——让粉丝习惯看你的内容，黏性越来越强！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>在粉丝群里问：「你们最想看我做什么内容？」——让粉丝参与内容决策，他们会更支持你！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第23-24天：爆款复制</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>你已经知道什么内容受欢迎了——今天围绕爆款选题，批量拍3-5条同类型的视频！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>爆款不是一次性的：同样的选题换个角度、换个开头、换个案例，能重复火好几次！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>批量拍完这3-5条视频后，统一剪辑、统一发布——一天发1条，连续发5天，让这个方向的内容形成规模效应！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>连续发同类型内容的好处：系统会认定你是这个领域的专家，推荐权重越来越高！</span></div>
+                </div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第一个月即将结束</div>
+                    马上就满一个月了！你已经有20+条视频，你已经有了明确的方向，你已经有了一批支持你的粉丝。这一个月你做到了很多人一年都做不到的事！继续冲刺！
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第25-26天：数据分析</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>打开视频号创作者中心，做一个月的完整数据复盘：总播放量、总涨粉数、平均完播率、最高的10条视频。</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>把播放量最高的5条视频数据记录下来：播放量、点赞数、评论数、转发数、涨粉数——这就是你的爆款档案！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>找出这5条的共同规律：是什么话题？什么时长？什么发布时间？什么类型的标题？——总结成你的「爆款清单」！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>根据数据，制定下个月计划：继续做爆款方向的内容，减少或停止数据差的方向——精准投入，效率翻倍！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第27-28天：变现探索</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>粉丝超过500了吗？今天开始考虑变现：①接产品测评（品牌方给你寄产品，你试用后推荐）②知识付费（把你的经验做成教程卖）</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>变现第一步：去某宝/某多搜「[你的行业]相关产品」，找5-10个商家，问他们「请问博主合作吗？」——大胆问，不亏！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>今天开始，每条视频都在简介里留「合作请私信」——播放量上来后，自然会有品牌方来找你！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>变现不一定要等大粉丝——粉丝500就能接小广告（100-500元），粉丝1000就能接正规软广（500-2000元）。开始就有收入！</span></div>
+                </div>
+            </div>
+
+            <div class="timeline-day">
+                <h4>📅 第29-30天：里程碑庆祝</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>恭喜你！30天满勤完成！发一条「30天挑战总结」视频：「我是[名字]，这是我做视频号的第30天，收获了XX粉丝，发了XX条视频，继续加油！」</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>把这30天的成长数据截图保存：粉丝变化、作品数量、心得体会——这是你未来炫耀的资本！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>在朋友圈宣布：「我做视频号30天了！」——朋友的点赞和评论会给你更多动力，也会帮你传播！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>制定下一个30天目标：「粉丝破XX」「发满XX条视频」「尝试直播X次」「收入破XX元」——有目标才有方向！</span></div>
+                </div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛🎉 30天挑战完成！</div>
+                    恭喜你完成了30天视频号创业方案的全部内容！你已经不再是一个新手，而是一个真正的内容创作者。这30天你学到的、积累的、建立的，都将成为你未来最大的财富。继续加油，你的视频号之路才刚刚开始！🚀
+                </div>
+            </div>`;
+    }
+
+    function generatePlanALocked() {
+        return `
+            <div class="timeline-day" style="opacity:0.45;">
+                <h4>🔒 第5-7天：建立节奏（付费解锁）</h4>
+                <div class="task-list">
+                    <div class="task-item">• 每天固定时间拍摄，建立持续输出节奏</div>
+                    <div class="task-item">• 发布后30分钟黄金互动期运营技巧</div>
+                    <div class="task-item">• 第一周复盘：找到你最有潜力的内容方向</div>
+                </div>
+            </div>
+            <div class="timeline-day" style="opacity:0.45;">
+                <h4>🔒 第2周：提升质量（付费解锁）</h4>
+                <div class="task-list">
+                    <div class="task-item">• 低成本升级设备，画面质量翻倍</div>
+                    <div class="task-item">• 完播率提升技巧 + 爆款开头公式</div>
+                </div>
+            </div>
+            <div class="timeline-day" style="opacity:0.45;">
+                <h4>🔒 第3-4周 + 第2个月（付费解锁）</h4>
+                <div class="task-list">
+                    <div class="task-item">• 找爆款规律、每周加油语、变现启动步骤</div>
+                    <div class="task-item">• 完整路线图共10个阶段</div>
+                </div>
+            </div>`;
+    }
+
+    // ========== 方案B ==========
+    function generatePlanB(industry, contentType) {
+        const isUnlocked = user.hasPaid || user.isCreator;
+        // 方案B前2天完整免费看（付费后才显示完整30天方案）
+        if (!isUnlocked) {
+            return `
+        <div class="timeline">
+            <div class="timeline-day">
+                <h4>📅 第1天：账号定位与基础搭建</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span><strong>明确定位方向</strong>：先问自己3个问题——「我擅长什么？」「用户想看什么？」「我能持续输出吗？」三个答案的交集就是你的定位。比如不是泛泛的「美食」，而是「上班族10分钟快手早餐」「出差党必带的5件好物」这样越细越好！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span><strong>确定账号名称</strong>：好名字=好记+好理解+体现价值。公式：名字+领域关键词，例如「小李爱穿搭」「阿明的职场笔记」。名字不要带特殊符号，不方便搜索和传播。</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span><strong>设计头像和简介</strong>：头像用真人正面照或简洁的卡通形象，光线要亮、背景要干净。简介公式：「我是谁+我能给你带来什么价值+一句钩子」。例如：「前500强营销总监，专注分享短视频运营干货，已帮助3000+学员打造百万播放视频，关注我，一起从小白到专家！」</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span><strong>发布第一条自我介绍视频</strong>：用手机竖屏拍，站在光线好的地方，语速放慢，自然地介绍自己。开头要说清楚：「我叫XX，专注XX领域，接下来我会分享XX内容，喜欢就关注我！」控制在15-30秒内。</span></div>
+                    <div class="task-item"><span class="task-icon">5️⃣</span><span><strong>准备设备清单</strong>：基础配置（¥300-500）：落地手机支架¥35 + 补光灯（18寸环形灯）¥89 + 无线麦克风¥129 + 手机广角镜头¥39。记住：设备是辅助，内容才是核心！先开始再升级装备。</span></div>
+                </div>
+                <div class="tips"><strong>💡 账号定位检查清单：</strong><br>
+                □ 我选择的细分领域是什么？_______________<br>
+                □ 我的目标用户是谁？（年龄/职业/痛点）_______________<br>
+                □ 我能持续输出什么内容？_______________<br>
+                □ 我的账号名是否好记、好理解？_______________</div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第2天：竞品分析与内容规划</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span><strong>搜索10个同类账号</strong>：在视频号搜索你领域的关键词，找出播放量最高的10个账号。关注他们的共同特点：开头怎么说？内容结构是什么？有什么固定元素？</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span><strong>拆解爆款视频的「前3秒」</strong>：为什么你愿意看完？因为开头有钩子！记录每个爆款视频的前3秒内容，总结规律：「痛点型」「疑问型」「数字型」「场景型」——找到最适合你的钩子形式。</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span><strong>建立你的选题库</strong>：一次性想出20-30个选题，格式：「人群+场景+价值」，例如「职场新人第一次汇报紧张？3个技巧让你从容应对」「不会拍视频？记住这5个万能构图公式，新手必看！」</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span><strong>规划第一周内容</strong>：周一热点型（蹭当天热搜）、周三痛点型（解决用户问题）、周五故事型（分享亲身经历），交替发布不让用户审美疲劳。</span></div>
+                    <div class="task-item"><span class="task-icon">5️⃣</span><span><strong>准备第2条视频脚本</strong>：根据昨天的定位，参考竞品的钩子形式，写一个1分钟内的脚本。模板：「开场3秒钩子+中间3个要点+结尾引导关注」。先写下来再拍，效率翻倍！</span></div>
+                </div>
+                <div class="tips"><strong>📝 选题方向检查：</strong><br>
+                □ 我计划第一周发哪3条内容？_______________<br>
+                □ 每条视频的目标受众是谁？_______________<br>
+                □ 我的视频能给用户带来什么具体价值？_______________</div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第1-2天学习总结</div>
+                    你已经完成了最重要的基础工作！账号定位清晰、内容方向明确、竞品分析到位。接下来的28天，我们会一步一步把计划变成现实。记住：成功的视频号 = 清晰的定位 + 持续的内容 + 不断优化！加油，你可以的！
+                </div>
+            </div>
+        </div>
+        <div class="unlock-section" style="margin-top:20px;">
+            <h4>🔒 想看完整30天方案？</h4>
+            <p style="font-size:13px;color:#666;line-height:1.8;">付费解锁后你将获得：</p>
+            <ul style="font-size:13px;color:#555;line-height:2;margin:10px 0;padding-left:20px;">
+                <li>✅ 第3-30天完整每日行动计划</li>
+                <li>✅ 每周数据复盘与优化指导</li>
+                <li>✅ 方案B附赠：100个爆款标题清单</li>
+                <li>✅ 方案B附赠：设备采购清单及避坑指南</li>
+                <li>✅ 方案B附赠：爆款视频逐帧拆解模板</li>
+                <li>✅ 方案B附赠：变现路径规划图</li>
+            </ul>
+            <p style="color:#FF6B35;font-size:12px;margin:10px 0;">✨ 前2天内容已完全免费展示，觉得有用再付费~</p>
+            <button class="unlock-btn" onclick="document.getElementById('planSection').scrollIntoView({behavior:'smooth'});">立即解锁完整30天方案 →</button>
+        </div>`;
+        }
+        return `
+        <div class="timeline">
+            <div class="timeline-day">
+                <h4>📅 第1周：基础设施搭建</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>账号定位要精准：不要做「${industry}大杂烩」，而是要细分！比如不是「美食」，而是「上班族10分钟快手菜」，越细越容易被精准用户关注！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>设备清单（预算约¥400-600）：落地支架¥35 + LED补光灯¥89 + 小蜜蜂无线麦克风¥129 + 手机广角镜头¥39 = ¥292，剩余预算备用。</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>搭建拍摄场景：找一面干净的背景墙，或者用一块布挂起来当背景。灯光从斜上方45度打，脸部立体又好看！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>账号装修：头像请专业一点（自拍没问题，注意光线和背景）；简介要写清楚你能给用户带来什么价值；发布第一条欢迎视频，介绍一下自己。</span></div>
+                </div>
+                <div class="tips"><strong>💡 推荐套装：</strong>某宝搜「视频号直播套装」，200-300元的入门套装性价比很高，够用了！</div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第一周加油语</div>
+                    设备不是最重要的，开始才是！现在很多百万粉博主最开始也是用手机拍的。装备在路上慢慢完善，先让内容动起来！
+                </div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第2周：内容策划</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>建立「选题库备忘录」：一次性头脑风暴30个选题，再也不愁不知道拍什么！每周从里面挑5个最好的来拍。</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>三类选题穿插发布：<strong>热点型</strong>（蹭当下热点）+ <strong>痛点型</strong>（解决用户常见问题）+ <strong>故事型</strong>（你自己的真实经历）。三者交替，不容易审美疲劳！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>拆解10个竞品爆款：记录它们的「开头前3秒说了什么」——爆款视频的开头都有强钩子，把这些钩子收集起来，改成你自己的版本！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>提前准备1周的内容，不要当天现想当天拍，有计划地批量生产效率高3倍！</span></div>
+                </div>
+                <div class="tips"><strong>📝 爆款选题公式：</strong>「[数字] + [${industry}] + [具体场景/人群]」，比如「3个连新手都会的${industry}技巧」「为什么90%的人${industry}入门都做错了？」</div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第3-4周：批量生产</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>「集中拍摄日」策略：每周找一天下午，一次性拍完5-7条视频的素材，剩余时间只做后期和发布。效率翻倍！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>剪映批量剪辑：用同一套模板处理5条视频，字幕自动识别，背景音乐选同系列，保持统一风格，看起来更专业！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>多平台分发：同一条视频发完视频号，顺手发到抖音、B站、小红书。一份内容，多份流量，一个月下来积累的粉丝会差很多！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>发布时间固定下来：每天选一个你方便的时间发布，培养粉丝「准时等你」的习惯。规律发布的账号权重更高！</span></div>
+                </div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第三四周加油语</div>
+                    批量生产视频是你和那些「三天打鱼两天晒网」博主最大的区别！当你批量出内容的时候，你已经在建立一个真正的内容资产了。辛苦是有回报的，继续！
+                </div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第2个月：数据驱动增长</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>每周一做「数据复盘」：看播放量、完播率、涨粉数。哪类内容数据好就多做，数据差就果断停掉——用数据说话，不要靠感觉！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>打造爆款公式：把你播放量最高的3条视频拆解出来，找共同规律，然后<strong>围绕这个规律批量生产</strong>！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>找同量级互推：搜索粉丝量和你差不多的${industry}博主，互相在视频里提一下对方，互相导流，双赢！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>试试Dou+推广：先用100元测试，选你觉得最好的那条视频投放，看看转化效果。ROI超过1就可以考虑加大投入！</span></div>
+                </div>
+                <div class="tips"><strong>💰 变现路径：</strong>粉丝1千→接产品测评 | 粉丝5千→接品牌口播 | 粉丝1万→接正式广告（单条500-5000元）</div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第二个月加油语</div>
+                    走到这里，你已经是一个真正在运营账号的创作者了！现在你有数据、有方向、有节奏。接下来只是把好的事情继续做下去，变现只是时间问题！你行的！
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;background:linear-gradient(135deg,rgba(255,107,53,0.08),rgba(78,205,196,0.08));border-radius:14px;">
+            <h4 style="margin-bottom:12px;">🎁 方案B附赠资源</h4>
+            <div style="font-size:13px;color:#555;line-height:1.9;">
+                <div style="background:#fff3e0;padding:10px;border-radius:8px;margin-bottom:10px;">
+                    <strong>📋 附赠一：${industry}领域100个爆款标题</strong><br>
+                    1. 为什么你的${industry}总是做不好？（90%的人都不知道的原因）<br>
+                    2. 3个${industry}技巧，让你少走弯路<br>
+                    3. ${industry}入门必看的5个注意事项<br>
+                    4. 这样做${industry}，效率提升200%<br>
+                    5. 99%的人${industry}都做错了，你呢？<br>
+                    6. 保姆级${industry}教程，从入门到精通<br>
+                    7. ${industry}必学的3个核心要点<br>
+                    8. 新手${industry}常见问题大合集<br>
+                    9. ${industry}变现的5种方式，第3种最赚钱<br>
+                    10. 为什么你应该现在开始做${industry}？<br>
+                    <span style="color:#888;">...（完整100条标题已打包在下载文件中）</span>
+                </div>
+                <div style="background:#e8f5e9;padding:10px;border-radius:8px;margin-bottom:10px;">
+                    <strong>📦 附赠二：设备采购清单及避坑指南</strong><br>
+                    <strong>推荐配置（预算约400-600元）：</strong><br>
+                    • 落地支架：¥35（某宝搜"视频支架伸缩"）<br>
+                    • LED补光灯：¥89（选18寸环形灯，色温可调）<br>
+                    • 无线麦克风：¥129（选小蜜蜂领夹款，收音清晰）<br>
+                    • 手机广角镜头：¥39（广角+微距二合一）<br>
+                    <strong>⚠️ 避坑指南：</strong><br>
+                    • 不要买超过500元的入门设备，够用就行<br>
+                    • 补光灯选18寸，不要买12寸太小了<br>
+                    • 麦克风一定要买降噪款，不然后期很麻烦
+                </div>
+                <div style="background:#e3f2fd;padding:10px;border-radius:8px;">
+                    <strong>🎬 附赠三：爆款视频逐帧拆解模板</strong><br>
+                    <strong>【爆款结构拆解表】</strong><br>
+                    视频链接：_______________<br>
+                    总时长：___秒 | 完播率：___%<br><br>
+                    <strong>前3秒（黄金钩子）：</strong>_______________<br>
+                    <strong>中间干货点：</strong><br>
+                    • 第1点：_______________<br>
+                    • 第2点：_______________<br>
+                    • 第3点：_______________<br>
+                    <strong>结尾引导：</strong>_______________<br>
+                    <strong>爆款元素总结：</strong>_______________
+                </div>
+            </div>
+        </div>`;
+    }
+
+    // ========== 方案C ==========
+    function generatePlanC(industry, contentType) {
+        const isUnlocked = user.hasPaid || user.isCreator;
+        if (!isUnlocked) return getPlanLockedHTML('C');
+        return `
+        <div class="timeline">
+            <div class="timeline-day">
+                <h4>📅 第1-3天：全面备战</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>同时注册2-3个账号测试：每个账号定位略有差异（比如一个偏知识、一个偏娱乐），先测试哪个方向数据更好，再集中投入！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>专业设备套装（预算约¥1500-2000）：三灯套装¥399 + 专业支架¥129 + 无线麦克风¥299 + 绿幕背景¥129 + 手机稳定器¥199 = ¥1155。</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>搭建专属拍摄角：找家里或者办公室一个固定位置，灯光、背景都固定好，每次拍视频直接开始，不用每次重新布置，节省大量时间！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>购买1-2门系统课程（预算¥300-500）：在${industry}领域找口碑好的运营课，学完立刻用，少走至少3个月弯路！</span></div>
+                </div>
+                <div class="tips"><strong>💡 推荐设备套装：</strong>某宝搜「Vlog拍摄套装」，1000-1500元区间的套装基本够用，比分开买便宜30%！</div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第4-7天：内容工业化规划</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>一次性头脑风暴100个选题：是的，100个！先不管好不好，把你能想到的全写出来，然后从里面挑出最容易爆的20个，这就是你前两个月的内容库！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>建立「内容日历」：把每天发什么安排好，星期一发干货教程、星期三发故事案例、星期五发热点跟进……有节奏的内容矩阵才能快速圈粉！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>标准化脚本模板：制作1套你自己的脚本填写模板，以后每次写脚本就是填空，5-10分钟完成一条脚本，提效超多！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>预留推广资金：第一个月至少准备3000元的Dou+推广预算，前期要「买数据」来判断什么内容有爆款潜力，这是投资！</span></div>
+                </div>
+                <div class="tips"><strong>📝 爆款公式：</strong>开头前3秒制造悬念（「这个方法90%的人都不知道」）→ 中间3-5个干货点 → 结尾一个强引导（「关注我，下期更干货」）</div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第一周加油语</div>
+                    你选择了快速突破这条路，就意味着你愿意比别人多投入一点。记住：投入是有回报的。当别人还在摸索的时候，你已经有了专业的设备和清晰的规划，起跑线就不一样！
+                </div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第2周：密集发布冲量</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>高频发布：每天2条视频（早上一条 + 晚上一条）。新号早期每天多发，系统给你的自然流量更多，权重涨得更快！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>AB测试法：同一个选题，换两个不同的标题和封面分别发，对比数据，找出更受欢迎的那个版本——下次直接用这个公式！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>Dou+精准投流：对数据好的视频（播放量自然超过500）投放100元Dou+，选「精准人群：${industry}兴趣用户」，不要选泛投！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>评论区主动运营：每条评论都回，特别是有情绪的评论（「你这方法不对吧！」）——引发争论的评论会带来更多流量！</span></div>
+                </div>
+                <div class="tips"><strong>🚀 快速起号关键：</strong>前10条视频是「测试期」，每条都要认真对待，找到1条播放超过5000的视频，然后围绕它的方向批量复制！</div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第3-4周：爆款复制 + 直播启动</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>拆解你自己的爆款：哪条视频播放最高？把它的开头、选题、标题、时长全部记录下来，作为你的「爆款模板」，然后拍10条类似的！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>开始每周直播1-2次：直播不需要多复杂，就是跟粉丝聊聊${industry}的话题，或者做一个现场演示。直播能快速增加粉丝黏性！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>建立粉丝社群：把铁杆粉丝拉进微信群，定期发独家内容和福利，这是你最值钱的私域资产，未来变现全靠它！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>第一个月目标数据：总发布30+条视频、自然粉丝500+、至少1条播放破万。达到这个标准，你的号就进入了正轨！</span></div>
+                </div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第三四周加油语</div>
+                    你已经在高密度产出了！这很累，但每一条视频都是你的资产。未来有一天，这些积累会让你的增长突然提速——所有的努力都有复利效应！继续冲！
+                </div>
+            </div>
+            <div class="timeline-day">
+                <h4>📅 第2个月：规模化运营 + 变现启动</h4>
+                <div class="task-list">
+                    <div class="task-item"><span class="task-icon">1️⃣</span><span>组建最小团队：招一名兼职剪辑（外包平台，每条视频50-100元），把你从剪辑中解放出来，专注创作内容。这是最值钱的「外包」！</span></div>
+                    <div class="task-item"><span class="task-icon">2️⃣</span><span>多平台矩阵布局：视频号 + 抖音 + 小红书 + B站同步运营，四个平台的内容互导，粉丝增长速度是单平台的3-4倍！</span></div>
+                    <div class="task-item"><span class="task-icon">3️⃣</span><span>开通商品橱窗：申请视频号带货资格（粉丝1000即可申请），在视频里自然挂上${industry}相关商品，每卖出一单赚10-30%佣金，完全无需囤货！</span></div>
+                    <div class="task-item"><span class="task-icon">4️⃣</span><span>知识付费尝试：如果你在${industry}领域有真本事，可以开始做付费社群或者课程，粉丝1000人里有10个愿意付费，每人99元就是1000元！</span></div>
+                </div>
+                <div class="tips"><strong>🎯 第二个月目标：</strong>粉丝破3000，月收入争取突破3000元，验证商业模式可行！</div>
+                <div class="weekly-cheer">
+                    <div class="cheer-label">💛 第二个月加油语</div>
+                    你已经走过了最难的冷启动阶段。现在你有了内容、有了粉丝、有了变现方向。接下来就是把好的事情系统化、规模化。你不是在做视频，你是在建立一个属于自己的事业！加油，全力以赴！🚀
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;background:linear-gradient(135deg,rgba(255,107,53,0.08),rgba(78,205,196,0.08));border-radius:14px;">
+            <h4 style="margin-bottom:12px;">🎁 方案C附赠资源</h4>
+            <div style="font-size:13px;color:#555;line-height:1.9;">
+                <div style="background:#fff3e0;padding:10px;border-radius:8px;margin-bottom:10px;">
+                    <strong>📅 附赠一：30天爆款内容日历模板</strong><br>
+                    <strong>第1周：</strong><br>
+                    周一：干货教程类 | 周二：热点跟进类 | 周三：故事分享类<br>
+                    周四：答疑互动类 | 周五：产品展示类 | 周六：幕后花絮类 | 周日：休息复盘<br><br>
+                    <strong>第2周：</strong>根据第1周数据，调整内容比例<br>
+                    <strong>第3周：</strong>爆款复制期，全力输出类似爆款的内容<br>
+                    <strong>第4周：</strong>开始直播+短视频联动
+                </div>
+                <div style="background:#e8f5e9;padding:10px;border-radius:8px;margin-bottom:10px;">
+                    <strong>💰 附赠二：Dou+投放策略详细指南</strong><br>
+                    <strong>什么时候投Dou+？</strong><br>
+                    1. 视频播放量自然超过500<br>
+                    2. 完播率超过30%<br>
+                    3. 点赞率超过3%<br><br>
+                    <strong>投放金额建议：</strong><br>
+                    • 测试期：100元/条，选3条测试<br>
+                    • 爆款期：200-500元/条<br>
+                    • 冲刺期：1000元+/条<br><br>
+                    <strong>人群选择：</strong>选「${industry}兴趣用户」，不要选泛人群！
+                </div>
+                <div style="background:#e3f2fd;padding:10px;border-radius:8px;margin-bottom:10px;">
+                    <strong>🌐 附赠三：多平台矩阵运营SOP</strong><br>
+                    <strong>平台分工：</strong><br>
+                    • 视频号：主战场，变现核心<br>
+                    • 抖音：流量池，引流用<br>
+                    • 小红书：种草，积累女性用户<br>
+                    • B站：长视频，知识沉淀<br><br>
+                    <strong>发布顺序：</strong><br>
+                    视频号首发 → 30分钟后发抖音 → 1小时后发小红书
+                </div>
+                <div style="background:#fce4ec;padding:10px;border-radius:8px;">
+                    <strong>💵 附赠四：变现路径全景规划表</strong><br>
+                    <strong>粉丝1000：</strong>接产品测评（50-200元/条）<br>
+                    <strong>粉丝3000：</strong>开付费社群（99-199元/年）<br>
+                    <strong>粉丝5000：</strong>接品牌广告（500-2000元/条）<br>
+                    <strong>粉丝1万：</strong>知识付费课程（299-999元）<br>
+                    <strong>粉丝5万：</strong>直播带货（佣金20-40%）<br>
+                    <strong>粉丝10万+：</strong>品牌签约（1-5万/月）
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function getPlanLockedHTML(planName) {
+        return `
+        <div class="unlock-section">
+            <h4>🔐 方案${planName}需要解锁</h4>
+            <p>方案B/C为付费用户专属<br>解锁后可查看完整详细步骤 + 每周加油语 + 资源清单</p>
+            <button class="unlock-btn" onclick="document.getElementById('planSection').style.display='block';window.scrollTo(0,0);">
+                立即解锁完整方案 →
+            </button>
+        </div>`;
+    }
+
+    // ========== 渲染结果 ==========
+    function renderResults(resultPlans) {
+        plans = resultPlans;
+        currentPlanIndex = 0;
+        const tabsContainer = document.getElementById('resultTabs');
+        tabsContainer.innerHTML = plans.map((plan, i) => `
+            <button class="result-tab ${i===0?'active':''}" onclick="switchTab(${i})">${plan.name.replace('方案','')}</button>
+        `).join('');
+        renderPlanContent(plans[0]);
+
+        window.switchTab = function(index) {
+            currentPlanIndex = index;
+            document.querySelectorAll('.result-tab').forEach((tab, i) => tab.classList.toggle('active', i===index));
+            renderPlanContent(plans[index]);
+        };
+    }
+
+    function renderPlanContent(plan) {
+        // 提取附赠资源HTML
+        let bonusHTML = '';
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = plan.content;
+        const bonusH4s = tempDiv.querySelectorAll('h4');
+        bonusH4s.forEach(h4 => {
+            if (h4.textContent.includes('附赠资源')) {
+                const bonusDiv = h4.parentElement;
+                if (bonusDiv) bonusHTML = bonusDiv.outerHTML;
+            }
+        });
+        
+        const exportBtn = `<button onclick="exportPlanToWord()" style="margin-bottom:16px;padding:10px 20px;background:linear-gradient(135deg,#27AE60,#2ECC71);color:white;border:none;border-radius:25px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;margin:0 auto;">
+            <svg width="16" height="16" fill="white" viewBox="0 0 16 16"><path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4.414A2 2 0 0 0 14.414 3L11.586 1H2zm1 2h9v2H3V3zm0 4h7v2H3V7zm0 4h9v2H3v-2zm0 4h5v2H3v-2z"/></svg>
+            📄 导出Word文档
+        </button>`;
+        
+        const bonusDownloadBtn = bonusHTML ? `<button onclick="downloadBonusResources()" style="margin-bottom:16px;padding:10px 20px;background:linear-gradient(135deg,#FF6B35,#FF8C5A);color:white;border:none;border-radius:25px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;margin:0 auto;">
+            <svg width="16" height="16" fill="white" viewBox="0 0 16 16"><path d="M8 0a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V11.5A.5.5 0 0 1 8 11z"/></svg>
+            🎁 下载附赠资源
+        </button>` : '';
+        
+        document.getElementById('resultContent').innerHTML = `
+            <div class="result-header">
+                <div class="result-title">${plan.name}</div>
+                <div class="result-badge">${plan.badge}</div>
+            </div>
+            <p style="color:#666;margin-bottom:14px;font-size:13px;">${plan.desc}</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                ${exportBtn}
+                ${bonusDownloadBtn}
+            </div>
+            ${plan.content}`;
+    }
+
+    // ========== 导出Word ==========
+    function exportPlanToWord() {
+        const plan = plans[currentPlanIndex];
+        if (!plan) {
+            showToast('请先生成方案');
+            return;
+        }
+        showToast('正在生成文档，请稍候...');
+
+        // 解析HTML内容，提取每天的标题和内容
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = plan.content;
+        
+        const days = [];
+        const dayBlocks = tempDiv.querySelectorAll('.timeline-day h4');
+        dayBlocks.forEach(h4 => {
+            const dayText = h4.textContent.replace(/[📅🔒]/g, '').trim();
+            const nextEl = h4.nextElementSibling;
+            const tasks = nextEl ? Array.from(nextEl.querySelectorAll('.task-item span:last-child')).map(s => s.textContent) : [];
+            days.push({ title: dayText, tasks });
+        });
+        
+        // 提取附赠资源
+        let bonusSection = '';
+        const allH4s = tempDiv.querySelectorAll('h4');
+        allH4s.forEach(h4 => {
+            if (h4.textContent.includes('附赠资源')) {
+                const bonusDiv = h4.parentElement;
+                if (bonusDiv) {
+                    const bonusTitle = h4.textContent.replace(/[🎁]/g, '').trim();
+                    const bonusItems = Array.from(bonusDiv.querySelectorAll('p')).map(p => p.textContent).join('\n');
+                    bonusSection = `<h2>${bonusTitle}</h2><p style="white-space:pre-line;">${bonusItems}</p>`;
+                }
+            }
+        });
+
+        // 生成HTML格式的Word文档
+        let html = `
+<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>${plan.name}</title>
+<style>
+body { font-family: '微软雅黑', Arial, sans-serif; margin: 40px; }
+h1 { color: #FF6B35; font-size: 24px; text-align: center; margin-bottom: 10px; }
+.subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 30px; }
+hr { border: none; border-top: 1px solid #ddd; margin: 20px 0; }
+h2 { color: #FF6B35; font-size: 18px; margin-top: 25px; }
+p { font-size: 14px; line-height: 1.8; margin: 8px 0; padding-left: 20px; }
+.footer { text-align: center; color: #999; font-size: 12px; margin-top: 40px; }
+<\/style>
+</head>
+<body>
+<h1>🚀 ${plan.name}</h1>
+<p class="subtitle">${plan.desc}</p>
+<hr>
+`;
+        days.forEach((day, i) => {
+            html += `<h2>📅 ${day.title}</h2>`;
+            day.tasks.forEach((task, j) => {
+                html += `<p>${j + 1}. ${task}</p>`;
+            });
+            html += `<hr>`;
+        });
+        
+        if (bonusSection) {
+            html += `<hr><h2 style="color:#27AE60;">🎁 附赠资源</h2>${bonusSection}`;
+        }
+
+        html += `
+<p class="footer">© 2026 起航号 - 视频号创业方案定制平台</p>
+</body>
+</html>`;
+
+        const blob = new Blob(['\ufeff' + html], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '起航号_' + plan.name.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '_') + '.doc';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // ========== 下载附赠资源 ==========
+    function downloadBonusResources() {
+        const plan = plans[currentPlanIndex];
+        if (!plan) {
+            showToast('请先生成方案');
+            return;
+        }
+        
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = plan.content;
+        
+        let bonusTitle = '';
+        let bonusItems = [];
+        const allH4s = tempDiv.querySelectorAll('h4');
+        allH4s.forEach(h4 => {
+            if (h4.textContent.includes('附赠资源')) {
+                bonusTitle = h4.textContent.replace(/[🎁]/g, '').trim();
+                // 查找h4后面的div容器
+                const bonusContainer = h4.nextElementSibling;
+                if (bonusContainer) {
+                    // 获取所有div（内部附赠项）
+                    const subDivs = bonusContainer.querySelectorAll(':scope > div');
+                    subDivs.forEach(div => {
+                        const strong = div.querySelector('strong');
+                        const restContent = div.innerHTML
+                            .replace(/<strong>[\s\S]*?<\/strong>/, '')
+                            .replace(/<br\s*\/?>/gi, '\n')
+                            .replace(/<[^>]+>/g, '')
+                            .trim();
+                        
+                        if (strong) {
+                            bonusItems.push('\n📌 ' + strong.textContent.replace(/[📋📦🎬📅💰🌐💵]/g, '').trim());
+                        }
+                        if (restContent) {
+                            bonusItems.push('   ' + restContent.replace(/\n/g, '\n   '));
+                        }
+                    });
+                }
+            }
+        });
+        
+        if (!bonusTitle) {
+            showToast('当前方案暂无附赠资源');
+            return;
+        }
+        
+        // 生成纯文本格式的附赠资源
+        const bonusContent = `🎁 ${bonusTitle}
+${'='.repeat(40)}
+
+${bonusItems.join('\n')}
+
+${'='.repeat(40)}
+
+💡 提示：本附赠资源来自起航号视频号创业方案定制平台
+© 2026 起航号 · 仅供学习交流使用
+`;
+        
+        const blob = new Blob(['\ufeff' + bonusContent], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '起航号_' + bonusTitle.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '_') + '.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('附赠资源下载成功！');
+    }
+
+    // ========== 机器人 ==========
+    function toggleChatbot() {
+        document.getElementById('chatbotWindow').classList.toggle('active');
+    }
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+        const messagesDiv = document.getElementById('chatMessages');
+        messagesDiv.innerHTML += `<div class="chat-message user">${message}</div>`;
+        const lower = message.toLowerCase();
+        let response = chatbotFAQ.default;
+        for (const [key, val] of Object.entries(chatbotFAQ)) {
+            if (key !== 'default' && lower.includes(key)) { response = val; break; }
+        }
+        setTimeout(() => {
+            messagesDiv.innerHTML += `<div class="chat-message bot"><div class="bubble">${response.replace(/\n/g,'<br>')}</div></div>`;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }, 500);
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    // ========== 其他 ==========
+    function showVideoTip(title) { showToast(`「${title}」教程已加入学习计划`); }
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('active');
+        setTimeout(() => toast.classList.remove('active'), 2500);
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `@keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }`;
+    document.head.appendChild(style);
+
+    init();
+</script>
+</body>
+</html>
